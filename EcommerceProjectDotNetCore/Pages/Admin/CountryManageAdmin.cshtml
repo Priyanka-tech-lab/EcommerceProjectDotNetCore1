@@ -1,0 +1,90 @@
+﻿@page
+@model EcommerceProjectDotNetCore.Pages.Admin.CountryManageAdminModel
+@{
+    Layout = "_Admin";
+}
+
+<!-- Content -->
+<div class="container-xxl flex-grow-1 container-p-y">
+    <h4 class="fw-bold py-3 mb-4">
+        <span class="text-muted fw-light">Country /</span> Manage Country
+    </h4>
+
+    <!-- Country Table -->
+    <div class="card">
+        <!-- Header with title and right-side link -->
+        <div class="card-header d-flex justify-content-between align-items-center">
+            <h5 class="mb-0">Manage Country</h5>
+            <a asp-area="" asp-page="/Admin/CountryFormAdmin" class="text-decoration-none" style="color:#696cff;">
+                Add Country
+            </a>
+        </div>
+
+        <div class="card-body">
+            <div class="table-responsive text-nowrap">
+                <table class="table table-bordered align-middle text-center">
+                    <thead class="table-light">
+                        <tr>
+                            <th>CountryId</th>
+                            <th>Country Name</th>
+                            <th>Country Code</th>
+                            <th>Edit</th>
+                            <th>Delete</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>1</td>
+                            <td><strong>India</strong></td>
+                            <td>IN</td>
+                            <td>
+                                <button class="btn btn-sm btn-primary">
+                                    <i class="bx bx-edit-alt"></i> Edit
+                                </button>
+                            </td>
+                            <td>
+                                <button class="btn btn-sm btn-danger">
+                                    <i class="bx bx-trash"></i> Delete
+                                </button>
+                            </td>
+                        </tr>
+
+                        <tr>
+                            <td>2</td>
+                            <td><strong>United States</strong></td>
+                            <td>US</td>
+                            <td>
+                                <button class="btn btn-sm btn-primary">
+                                    <i class="bx bx-edit-alt"></i> Edit
+                                </button>
+                            </td>
+                            <td>
+                                <button class="btn btn-sm btn-danger">
+                                    <i class="bx bx-trash"></i> Delete
+                                </button>
+                            </td>
+                        </tr>
+
+                        <tr>
+                            <td>3</td>
+                            <td><strong>Australia</strong></td>
+                            <td>AU</td>
+                            <td>
+                                <button class="btn btn-sm btn-primary">
+                                    <i class="bx bx-edit-alt"></i> Edit
+                                </button>
+                            </td>
+                            <td>
+                                <button class="btn btn-sm btn-danger">
+                                    <i class="bx bx-trash"></i> Delete
+                                </button>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+    <!--/ Country Table -->
+</div>
+<!-- / Content -->

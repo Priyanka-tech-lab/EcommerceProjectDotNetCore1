@@ -1,0 +1,116 @@
+﻿@page
+@model EcommerceProjectDotNetCore.Pages.Admin.ProductManageAdminModel
+@{
+    Layout = "_Admin";
+}
+
+<!-- Content -->
+<div class="container-xxl flex-grow-1 container-p-y">
+    <h4 class="fw-bold py-3 mb-4">
+        <span class="text-muted fw-light">Product /</span> Manage Product
+    </h4>
+
+    <!-- Product Table -->
+    <div class="card">
+        <!-- Header with title and right-side link -->
+        <div class="card-header d-flex justify-content-between align-items-center">
+            <h5 class="mb-0">Manage Product</h5>
+            <a asp-area="" asp-page="/Admin/ProductFormAdmin" class="text-decoration-none" style="color:#696cff;">
+                Add Product
+            </a>
+        </div>
+
+        <div class="card-body">
+            <div class="table-responsive text-nowrap">
+                <table class="table table-bordered align-middle text-center">
+                    <thead class="table-light">
+                        <tr>
+                            <th>ProductId</th>
+                            <th>CategoryId</th>
+                            <th>SubCategoryId</th>
+                            <th>ThirdCategory</th>
+                            <th>Product</th>
+                            <th>Price</th>
+                            <th>Description</th>
+                            <th>Icon</th>
+                            <th>Edit</th>
+                            <th>Delete</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>1</td>
+                            <td>5</td>
+                            <td>2</td>
+                            <td><strong>Rock Trekking</strong></td>
+                            <td>Trekking Shoes</td>
+                            <td>₹2,999</td>
+                            <td>Durable mountain trekking shoes for tough trails.</td>
+                            <td>
+                                <img src="../assets/img/icons/trekking.png" alt="Product Icon" width="40" height="40" class="rounded" />
+                            </td>
+                            <td>
+                                <button class="btn btn-sm btn-primary">
+                                    <i class="bx bx-edit-alt"></i> Edit
+                                </button>
+                            </td>
+                            <td>
+                                <button class="btn btn-sm btn-danger">
+                                    <i class="bx bx-trash"></i> Delete
+                                </button>
+                            </td>
+                        </tr>
+
+                        <tr>
+                            <td>2</td>
+                            <td>7</td>
+                            <td>4</td>
+                            <td><strong>Deep Sea Diving</strong></td>
+                            <td>Diving Suit</td>
+                            <td>₹4,500</td>
+                            <td>Professional diving suit suitable for deep-sea adventures.</td>
+                            <td>
+                                <img src="../assets/img/icons/sea.png" alt="Product Icon" width="40" height="40" class="rounded" />
+                            </td>
+                            <td>
+                                <button class="btn btn-sm btn-primary">
+                                    <i class="bx bx-edit-alt"></i> Edit
+                                </button>
+                            </td>
+                            <td>
+                                <button class="btn btn-sm btn-danger">
+                                    <i class="bx bx-trash"></i> Delete
+                                </button>
+                            </td>
+                        </tr>
+
+                        <tr>
+                            <td>3</td>
+                            <td>9</td>
+                            <td>5</td>
+                            <td><strong>Night Jungle Walk</strong></td>
+                            <td>Flashlight Kit</td>
+                            <td>₹1,200</td>
+                            <td>High-beam flashlight kit for night jungle explorations.</td>
+                            <td>
+                                <img src="../assets/img/icons/jungle.png" alt="Product Icon" width="40" height="40" class="rounded" />
+                            </td>
+                            <td>
+                                <button class="btn btn-sm btn-primary">
+                                    <i class="bx bx-edit-alt"></i> Edit
+                                </button>
+                            </td>
+                            <td>
+                                <button class="btn btn-sm btn-danger">
+                                    <i class="bx bx-trash"></i> Delete
+                                </button>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+    <!--/ Product Table -->
+</div>
+<!-- / Content -->

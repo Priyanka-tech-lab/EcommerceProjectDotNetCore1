@@ -1,0 +1,94 @@
+﻿@page
+@model EcommerceProjectDotNetCore.Pages.Admin.SpecificationManageAdminModel
+@{
+    Layout = "_Admin";
+}
+
+<!-- Content -->
+<div class="container-xxl flex-grow-1 container-p-y">
+    <h4 class="fw-bold py-3 mb-4">
+        <span class="text-muted fw-light">Specification /</span> Manage Specification
+    </h4>
+
+    <!-- Specification Table -->
+    <div class="card">
+        <!-- Header with title and right-side link -->
+        <div class="card-header d-flex justify-content-between align-items-center">
+            <h5 class="mb-0">Manage Specification</h5>
+            <a asp-area="" asp-page="/Admin/SpecificationFormAdmin" class="text-decoration-none" style="color:#696cff;">
+                Add Specification
+            </a>
+        </div>
+
+        <div class="card-body">
+            <div class="table-responsive text-nowrap">
+                <table class="table table-bordered align-middle text-center">
+                    <thead class="table-light">
+                        <tr>
+                            <th>SpecificationId</th>
+                            <th>Specification Name</th>
+                            <th>Specification Type</th>
+                       
+                            <th>Edit</th>
+                            <th>Delete</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>1</td>
+                            <td><strong>Engine Capacity</strong></td>
+                            <td>Text</td>
+                        
+                            <td>
+                                <button class="btn btn-sm btn-primary">
+                                    <i class="bx bx-edit-alt"></i> Edit
+                                </button>
+                            </td>
+                            <td>
+                                <button class="btn btn-sm btn-danger">
+                                    <i class="bx bx-trash"></i> Delete
+                                </button>
+                            </td>
+                        </tr>
+
+                        <tr>
+                            <td>2</td>
+                            <td><strong>Color Options</strong></td>
+                            <td>Option</td>
+                           
+                            <td>
+                                <button class="btn btn-sm btn-primary">
+                                    <i class="bx bx-edit-alt"></i> Edit
+                                </button>
+                            </td>
+                            <td>
+                                <button class="btn btn-sm btn-danger">
+                                    <i class="bx bx-trash"></i> Delete
+                                </button>
+                            </td>
+                        </tr>
+
+                        <tr>
+                            <td>3</td>
+                            <td><strong>Fuel Type</strong></td>
+                            <td>Option</td>
+                          
+                            <td>
+                                <button class="btn btn-sm btn-primary">
+                                    <i class="bx bx-edit-alt"></i> Edit
+                                </button>
+                            </td>
+                            <td>
+                                <button class="btn btn-sm btn-danger">
+                                    <i class="bx bx-trash"></i> Delete
+                                </button>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+    <!--/ Specification Table -->
+</div>
+<!-- / Content -->

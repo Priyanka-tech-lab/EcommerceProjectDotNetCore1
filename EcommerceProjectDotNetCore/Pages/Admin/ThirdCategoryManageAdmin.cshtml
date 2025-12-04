@@ -1,0 +1,104 @@
+﻿@page
+@model EcommerceProjectDotNetCore.Pages.Admin.ThirdCategoryManageAdminModel
+@{
+    Layout = "_Admin";
+}
+
+<!-- Content -->
+<div class="container-xxl flex-grow-1 container-p-y">
+    <h4 class="fw-bold py-3 mb-4">
+        <span class="text-muted fw-light">ThirdCategory /</span> Manage ThirdCategory
+    </h4>
+
+    <!-- ThirdCategory Table -->
+    <div class="card">
+        <!-- Header with title and right-side link -->
+        <div class="card-header d-flex justify-content-between align-items-center">
+            <h5 class="mb-0">Manage ThirdCategory</h5>
+            <a asp-area="" asp-page="/Admin/ThirdCategoryFormAdmin" class="text-decoration-none" style="color:#696cff;">
+                Add ThirdCategory
+            </a>
+        </div>
+
+        <div class="card-body">
+            <div class="table-responsive text-nowrap">
+                <table class="table table-bordered align-middle text-center">
+                    <thead class="table-light">
+                        <tr>
+                            <th>ThirdCategoryId</th>
+                            <th>CategoryId</th>
+                            <th>SubCategoryId</th>
+                            <th>ThirdCategory</th>
+                            <th>Icon</th>
+                            <th>Edit</th>
+                            <th>Delete</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>1</td>
+                            <td>5</td>
+                            <td>2</td>
+                            <td><strong>Rock Trekking</strong></td>
+                            <td>
+                                <img src="../assets/img/icons/trekking.png" alt="ThirdCategory Icon" width="40" height="40" class="rounded" />
+                            </td>
+                            <td>
+                                <button class="btn btn-sm btn-primary">
+                                    <i class="bx bx-edit-alt"></i> Edit
+                                </button>
+                            </td>
+                            <td>
+                                <button class="btn btn-sm btn-danger">
+                                    <i class="bx bx-trash"></i> Delete
+                                </button>
+                            </td>
+                        </tr>
+
+                        <tr>
+                            <td>2</td>
+                            <td>7</td>
+                            <td>4</td>
+                            <td><strong>Deep Sea Diving</strong></td>
+                            <td>
+                                <img src="../assets/img/icons/sea.png" alt="ThirdCategory Icon" width="40" height="40" class="rounded" />
+                            </td>
+                            <td>
+                                <button class="btn btn-sm btn-primary">
+                                    <i class="bx bx-edit-alt"></i> Edit
+                                </button>
+                            </td>
+                            <td>
+                                <button class="btn btn-sm btn-danger">
+                                    <i class="bx bx-trash"></i> Delete
+                                </button>
+                            </td>
+                        </tr>
+
+                        <tr>
+                            <td>3</td>
+                            <td>9</td>
+                            <td>5</td>
+                            <td><strong>Night Jungle Walk</strong></td>
+                            <td>
+                                <img src="../assets/img/icons/jungle.png" alt="ThirdCategory Icon" width="40" height="40" class="rounded" />
+                            </td>
+                            <td>
+                                <button class="btn btn-sm btn-primary">
+                                    <i class="bx bx-edit-alt"></i> Edit
+                                </button>
+                            </td>
+                            <td>
+                                <button class="btn btn-sm btn-danger">
+                                    <i class="bx bx-trash"></i> Delete
+                                </button>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+    <!--/ ThirdCategory Table -->
+</div>
+<!-- / Content -->

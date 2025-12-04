@@ -1,0 +1,115 @@
+﻿@page
+@model EcommerceProjectDotNetCore.Pages.Admin.ReportModel
+@{
+    Layout = "_Admin";
+}
+
+<div class="container-xxl flex-grow-1 container-p-y">
+
+    <!-- Page Title -->
+    <div class="row">
+        <div class="col-12">
+            <div class="page-title-box d-sm-flex align-items-center justify-content-between">
+                <h4 class="mb-sm-0">Order Report</h4>
+
+                <div class="page-title-right">
+                    <ol class="breadcrumb m-0">
+                        <li class="breadcrumb-item"><a href="javascript:void(0);">Admin</a></li>
+                        <li class="breadcrumb-item active">Report</li>
+                    </ol>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- End Title -->
+
+    <div class="row">
+        <div class="col-12">
+            <div class="card">
+
+                <!-- Filter Section -->
+                <div class="card-header">
+                    <div class="d-flex flex-wrap gap-2 justify-content-between align-items-center">
+
+                        <!-- Date Filter -->
+                        <input type="date" class="form-control bg-white w-auto" />
+
+                        <!-- Month Filter -->
+                        <input type="month" class="form-control bg-white w-auto" />
+
+                        <!-- Year Filter -->
+                        <select class="form-select w-auto">
+                            <option selected disabled>-- Select Year --</option>
+                            <option>2021</option>
+                            <option>2022</option>
+                            <option>2023</option>
+                            <option>2024</option>
+                            <option>2025</option>
+                        </select>
+
+                        <!-- Financial Year Filter -->
+                        <select class="form-select w-auto">
+                            <option selected disabled>-- Financial Year --</option>
+                            <option>2020-2021</option>
+                            <option>2021-2022</option>
+                            <option>2022-2023</option>
+                            <option>2023-2024</option>
+                            <option>2024-2025</option>
+                            <option>2025-2026</option>
+                        </select>
+
+                       
+                    </div>
+                </div>
+
+                <!-- Report Table -->
+                <div class="card-body">
+                    <h5 class="mb-3">Order List</h5>
+                    <div class="table-responsive">
+                        <table class="table table-bordered table-hover align-middle">
+                            <thead class="table-light">
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Bill No</th>
+                                    <th>User ID</th>
+                                    <th>Amount</th>
+                                    <th>Quantity</th>
+                                    <th>Order Status</th>
+                                    <th>Payment Type</th>
+                                    <th>Payment Status</th>
+                                    <th>Date</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>1</td>
+                                    <td>#BPD120252902042911273</td>
+                                    <td>Deeppatel</td>
+                                    <td>1773896.00</td>
+                                    <td>2</td>
+                                    <td><span class="badge bg-warning text-dark">Pending</span></td>
+                                    <td>Cash On Delivery</td>
+                                    <td><span class="badge bg-danger">Unpaid</span></td>
+                                    <td>11/02/2025 12:00 AM</td>
+                                </tr>
+
+                                <tr>
+                                    <td>2</td>
+                                    <td>#BPD120253202043201670</td>
+                                    <td>Deeppatel</td>
+                                    <td>782.00</td>
+                                    <td>1</td>
+                                    <td><span class="badge bg-success">Completed</span></td>
+                                    <td>Online</td>
+                                    <td><span class="badge bg-success">Paid</span></td>
+                                    <td>11/03/2025 12:00 AM</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</div>
