@@ -54,10 +54,10 @@
                         <!-- Category Id -->
                         <div class="mb-3">
                             <label class="form-label">Category Id</label>
-                            <select asp-for="SubCategoryTblDTO.CategoryId" class="form-select" >
+                            <select asp-for="SubCategoryTblDTO.CategoryId" class="form-select" asp-items="Model.DropCategoryList" >
                                 @* <option value="0" selected>Select Status</option> *@
-                                <option value="Cat1">Cat1</option>
-                                <option value="Cat2">Cat2</option>
+                               @*  <option value="Cat1">Cat1</option>
+                                <option value="Cat2">Cat2</option> *@
                             </select>
                             <span class="text-danger" asp-validation-for="SubCategoryTblDTO.CategoryId"></span>
                         </div>

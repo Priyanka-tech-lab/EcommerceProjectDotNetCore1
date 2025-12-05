@@ -14,7 +14,7 @@ namespace EcommerceProjectDotNetCore.Model
 
         // Start :- ________________________________________________SubCategory
         [Required(ErrorMessage = "Please Enter SubCategory")]
-        [RegularExpression(@"^[A-Za-z\s]{1,50}$", ErrorMessage = "please Enter SubCategory Alphabetic 1 to 50 size")]
+     
 
         public string? SubCategory { get; set; }
         // End :- ___________________________________________________SubCategory

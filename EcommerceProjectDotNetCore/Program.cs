@@ -18,8 +18,11 @@ builder.Services.AddSingleton<DbConnector>();
 
 // ___2. Register N tier Services using dependency injection
 builder.Services.AddScoped<CategoryTblServices>();
+builder.Services.AddScoped<SubCategoryTblServices>();
 
 builder.Services.AddScoped<ICategoryTblServices, CategoryTblServices>();
+builder.Services.AddScoped<ISubCategoryTblServices, SubCategoryTblServices>();
+
 
 var app = builder.Build();
 
