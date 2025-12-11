@@ -21,8 +21,8 @@ namespace EcommerceProjectDotNetCore.Model
 
 
         // Start :- _______________________________________________________Category Id
-        [Required(ErrorMessage = "Please Enter Category")]
-        public string? CategoryId { get; set; }
+        [Required(ErrorMessage = "Please Select Category")]
+        public int CategoryId { get; set; }
         // End :- ________________________________________________________Category
 
         // Start :- ______________________________________________________Icon

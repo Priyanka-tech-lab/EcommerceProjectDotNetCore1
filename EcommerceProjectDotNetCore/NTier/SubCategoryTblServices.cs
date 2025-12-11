@@ -1,6 +1,8 @@
 ﻿
 using EcommerceProjectDotNetCore.DAL;
 using EcommerceProjectDotNetCore.Model;
+using Microsoft.AspNetCore.Components.Forms;
+using Microsoft.AspNetCore.Hosting;
 using Microsoft.Data.SqlClient;
 using System.Data;
 
@@ -22,10 +24,15 @@ namespace EcommerceProjectDotNetCore.NTier
     public class SubCategoryTblServices : ISubCategoryTblServices
     {
         private readonly DbConnector db;
-    
-        public SubCategoryTblServices(DbConnector db)
+        private readonly IWebHostEnvironment webHostEnvironment;
+       // private readonly ISubCategoryTblServices sdb;
+
+        public SubCategoryTblServices(DbConnector db,IWebHostEnvironment webHostEnvironment)
         {
             this.db = db;
+            this.webHostEnvironment = webHostEnvironment;
+           // this.sdb = sdb;
+
 
         }
         //1. Start Insert SubCategory_________________________________
@@ -63,11 +70,37 @@ namespace EcommerceProjectDotNetCore.NTier
                     return Data["Error"].ToString();
                 }
 
+
+
+                // For Image Upload
+
+                if (Model.Icon != null)
+                {
+
+                    if (Model.Icon.Length > 0)
+                    {
+                        string ImageName = System.DateTime.Now.ToString("ddMMyyymmhhfffff");
+                        string Extension = Path.GetExtension(Model.Icon.FileName);
+                        string NewName = ImageName + Extension;
+
+                        FileStream fs = new FileStream(Path.Combine(webHostEnvironment.WebRootPath, "img", NewName), FileMode.Create);
+                        Model.Icon.CopyTo(fs);
+                        fs.Close();
+                        fs.Dispose();
+
+                        Model.IconPath = "/img/" + NewName;
+
+
+                    }
+
+                }
+
                 // for if category already exist
-                 var returnResponse = await db.InsertUpdateDelete("Insert into SubCategoryTbl values(@CategoryId,@SubCategory,@Icon,@Status,GETDATE())", new SqlParameter[] {
-                 new SqlParameter("@CategoryId",Model.CategoryId),
+                var returnResponse = await db.InsertUpdateDelete("Insert into SubCategoryTbl(SubCategory, CategoryId, Icon, Status, EntryDate) values(@SubCategory,@CategoryId,@Icon,@Status,GETDATE())", new SqlParameter[] {
+               
                  new SqlParameter("@SubCategory",Model.SubCategory),
-                 new SqlParameter("@Icon",Model.Icon),
+                 new SqlParameter("@CategoryId",Model.CategoryId),
+                 new SqlParameter("@Icon",Model.IconPath),
                  new SqlParameter("@Status",Model.Status),
       });
                 if (returnResponse.ContainsKey("Status"))
@@ -86,6 +119,7 @@ namespace EcommerceProjectDotNetCore.NTier
                 return Ex.ToString();
 
             }
+          
 
 
         }
@@ -98,25 +132,25 @@ namespace EcommerceProjectDotNetCore.NTier
 
             try
             {
-                var returnResponse = await db.GetData("Select * from SubCategoryTbl Where SubCategoryId=@SubCategoryId", new SqlParameter[] {
+                var returnresponse = await db.GetData("select * from SubCategoryTbl where SubCategoryId=@SubCategoryId", new SqlParameter[] {
                     new SqlParameter("@SubCategoryId",SubCateId)
                 });
-                if (returnResponse.ContainsKey("Data"))
+                if (returnresponse.ContainsKey("Data"))
                 {
-                    DataTable editDt = (DataTable)returnResponse["Data"];
+                    DataTable editDt = (DataTable)returnresponse["Data"];
                     if (editDt != null)
                     {
                         if (editDt.Rows.Count > 0)
                         {
-                            SubCategoryTblDTO CateTblDTO = new SubCategoryTblDTO();
+                            SubCategoryTblDTO SubCateTblDTO = new SubCategoryTblDTO();
 
-                            CateTblDTO.CategoryId = editDt.Rows[0]["CategoryId"].ToString();
-                            CateTblDTO.SubCategory = editDt.Rows[0]["SubCategory"].ToString();
-                            CateTblDTO.IconPath = editDt.Rows[0]["Icon"].ToString();
-                            CateTblDTO.Status = editDt.Rows[0]["Status"].ToString();
-                            CateTblDTO.SubCategoryId = Convert.ToInt32(editDt.Rows[0]["SubCategoryId"].ToString());
+                            SubCateTblDTO.CategoryId = Convert.ToInt32(editDt.Rows[0]["CategoryId"].ToString());
+                            SubCateTblDTO.SubCategory = editDt.Rows[0]["SubCategory"].ToString();
+                            SubCateTblDTO.IconPath = editDt.Rows[0]["Icon"].ToString();
+                            SubCateTblDTO.Status = editDt.Rows[0]["Status"].ToString();
+                            SubCateTblDTO.SubCategoryId = Convert.ToInt32(editDt.Rows[0]["SubCategoryId"].ToString());
                             return new Dictionary<string, object>() {
-                                {"Model",CateTblDTO}
+                                {"Model",SubCateTblDTO}
                             };
                         }
                     }
@@ -125,20 +159,20 @@ namespace EcommerceProjectDotNetCore.NTier
                 else
                 {
                     return new Dictionary<string, object>(){
-                        {"Error",  returnResponse["Error"] }
+                        {"error",  returnresponse["error"] }
                     };
                 }
-                return returnResponse;
+                return returnresponse;
 
             }
-            catch (Exception Ex)
+            catch (Exception ex)
             {
 
                 //throw;
 
                 return new Dictionary<string, object>()
                 {
-                    {"Error",Ex.ToString() }
+                    {"error",ex.ToString() }
                 };
             }
 
@@ -154,20 +188,20 @@ namespace EcommerceProjectDotNetCore.NTier
             try
             {
 
-                var returnResponse = await db.InsertUpdateDelete("select * From SubCategoryTbl");
+                var returnResponse = await db.GetData("select * From SubCategoryTbl");
 
                 if (returnResponse.ContainsKey("Data"))
                 {
                     DataTable editDt = (DataTable)returnResponse["Data"];
                     if (editDt.Rows.Count > 0)
                     {
-                        List<SubCategoryTblDTO> CateList = new List<SubCategoryTblDTO>();
+                        List<SubCategoryTblDTO> SubCateList = new List<SubCategoryTblDTO>();
                         foreach (System.Data.DataRow row in editDt.Rows)
                         {
-                            CateList.Add(new SubCategoryTblDTO()
+                            SubCateList.Add(new SubCategoryTblDTO()
                             {
-                                CategoryId =  row["CategoryId"].ToString(),
-                           
+                                SubCategoryId = Convert.ToInt32(row["SubCategoryId"]),
+                                CategoryId =  Convert.ToInt32(row["CategoryId"].ToString()),
                                 SubCategory = row["SubCategory"].ToString(),
                                 IconPath = row["Icon"].ToString(),
                                 Status = row["Status"].ToString(),
@@ -175,11 +209,13 @@ namespace EcommerceProjectDotNetCore.NTier
 
                             });
 
-                            return new Dictionary<string, object>()
-                            {
-                                {"CateList",CateList }
-                            };
+                         
                         }
+
+                        return new Dictionary<string, object>()
+                            {
+                                {"SubCateList",SubCateList }
+                            };
                     }
 
                 }
@@ -189,7 +225,7 @@ namespace EcommerceProjectDotNetCore.NTier
                         {"Error",  returnResponse["Error"] }
                     };
                 }
-                return returnResponse;
+               return returnResponse;
 
 
 
@@ -197,7 +233,7 @@ namespace EcommerceProjectDotNetCore.NTier
             catch (Exception Ex)
             {
 
-                //throw;
+              //throw;
 
                 return new Dictionary<string, object>() {
                     {"Error",Ex.ToString() }
@@ -215,10 +251,9 @@ namespace EcommerceProjectDotNetCore.NTier
             {
 
                 if (SubCateId == 0)
-                {
+                
                     return "SubCategoryId is Zero";
-
-                }
+             
 
                 if (Model == null)
                 {
@@ -246,10 +281,22 @@ namespace EcommerceProjectDotNetCore.NTier
                     return Data["Error"].ToString();
                 }
 
+                if (Model.Icon != null)
+                {
+                    string ImgName = DateTime.Now.ToString("ddMMyyyyhhmmssfff");
+                    string Ext = Path.GetExtension(Model.Icon.FileName);
+                    string NewName = ImgName + Ext;
+
+                    FileStream fs = new FileStream(Path.Combine(webHostEnvironment.WebRootPath, "img", NewName), FileMode.Create);
+                    Model.Icon.CopyTo(fs);
+                    fs.Close();
+                    Model.IconPath = "/img/" + NewName;
+                }
+
                 var returnResponse = await db.InsertUpdateDelete("Update SubCategoryTbl Set CategoryId=@CategoryId,SubCategory=@SubCategory,Icon=@Icon,Status=@Status Where SubCategoryId=@SubCateId", new SqlParameter[] {
                     new SqlParameter("@CategoryId",Model.CategoryId),
                     new SqlParameter("@SubCategory",Model.SubCategory),
-                    new SqlParameter("@Icon",Model.Icon),
+                    new SqlParameter("@Icon",Model.IconPath),
                     new SqlParameter("@Status",Model.Status),
                     new SqlParameter("@SubCateId",SubCateId)
                 });
@@ -289,9 +336,9 @@ namespace EcommerceProjectDotNetCore.NTier
                 }
 
 
-                var returnResponse = await db.InsertUpdateDelete("Delete from SubCategoryTbl where SubCategoryId=@SubCateid", new SqlParameter[]
+                var returnResponse = await db.InsertUpdateDelete("Delete from SubCategoryTbl where SubCategoryId=@SubCateId", new SqlParameter[]
                 {
-                    new SqlParameter("@SubCateid",SubCateId)
+                    new SqlParameter("@SubCateId",SubCateId)
                 });
 
                 if (returnResponse.ContainsKey("Status"))

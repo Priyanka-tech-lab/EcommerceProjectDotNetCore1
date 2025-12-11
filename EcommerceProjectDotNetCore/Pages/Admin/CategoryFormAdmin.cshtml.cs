@@ -1,4 +1,4 @@
-using EcommerceProjectDotNetCore.Model;
+
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 

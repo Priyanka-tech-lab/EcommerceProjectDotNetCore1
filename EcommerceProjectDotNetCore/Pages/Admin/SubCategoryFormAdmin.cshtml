@@ -7,7 +7,7 @@
 
 <!-- Content -->
 <!-- Form -->
-<form id="formAddSubCategory" class="mb-3" action="#" method="POST" enctype="multipart/form-data">
+<form  class="mb-3"  method="POST" enctype="multipart/form-data">
 <div class="container-xxl">
     <div class="authentication-wrapper authentication-basic container-p-y">
         <div class="authentication-inner">
@@ -69,6 +69,7 @@
                             <span class="text-danger" asp-validation-for="SubCategoryTblDTO.SubCategory"></span>
                         </div>
 
+                        <input type="hidden" asp-for="SubCategoryTblDTO.SubCategoryId" />
                         <!-- SubCategory Icon -->
                         <div class="mb-3">
                             <label class="form-label">SubCategory Icon</label>
@@ -76,6 +77,13 @@
                             <span class="text-danger" asp-validation-for="SubCategoryTblDTO.Icon"></span>
                             @*  <input asp-for="RegModel.FileUpload" /> *@
                            @*  <small class="text-muted">Use icon classes from your icon set (Boxicons, FontAwesome, etc.)</small> *@
+
+
+                            <!--  @* Show image only when editing *@ -->
+                            @if (Model.SubCategoryTblDTO != null && !string.IsNullOrEmpty(Model.SubCategoryTblDTO.IconPath))
+                            {
+                                <img src="@Model.SubCategoryTblDTO.IconPath" height="100" width="100" class="mt-2 rounded border" />
+                            }
                         </div>
 
                         <!-- Status -->
@@ -88,20 +96,40 @@
                             </select>
                             <span class="text-danger" asp-validation-for="SubCategoryTblDTO.Status"></span>
                         </div>
+                          @if (string.IsNullOrEmpty(Request.Query["EditId"].ToString()))
+                        {
+                            <!-- Submit -->
+                            @*  <button class="btn btn-primary d-grid w-100">Add Category</button> *@
+                            <input type="submit" name="BtnSaveSubCat" value="Add SubCategory" asp-page-handler="CreateSubCategory" class="btn btn-primary d-grid w-100" />
 
-                        <!-- Submit -->
-                       @*  <button class="btn btn-primary d-grid w-100">Add Category</button> *@
-                        <input type="submit" name="BtnSaveCat" value="Add SubCategory" class="btn btn-primary d-grid w-100" />
-                
+                        }
+
+                        else
+                        {
+                            <input type="submit" name="BtnSaveSubCat" value="Update SubCategory" asp-page-handler="UpdateSubCategory" class="btn btn-primary d-grid w-100" />
+
+                        }
 
                     <p class="text-center mb-0">
-                        <a href="category-list.html" class="text-decoration-none" style="color:#696cff;">
-                            View All SubCategories
-                        </a>
+                            <a asp-area="" asp-page="/Admin/SubCategoryManageAdmin" class="text-decoration-none" style="color:#696cff;">
+                                View All Categories
+                            </a>
                     </p>
                 </div>
             </div>
             <!-- /Add Category Card -->
+                @if (!string.IsNullOrEmpty(Model.Message))
+                {
+                    <div class="alert alert-success">
+                        @Model.Message
+                    </div>
+                }
+                @if (!string.IsNullOrEmpty(Model.Error))
+                {
+                    <div class="alert alert-error">
+                        @Model.Error
+                    </div>
+                }
         </div>
     </div>
 </div>

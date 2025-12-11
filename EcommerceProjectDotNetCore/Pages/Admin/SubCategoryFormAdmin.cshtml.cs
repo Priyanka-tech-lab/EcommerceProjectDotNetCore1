@@ -1,15 +1,13 @@
+
+
+using EcommerceProjectDotNetCore.DAL;
 using EcommerceProjectDotNetCore.Model;
 using EcommerceProjectDotNetCore.NTier;
+using Microsoft.AspNetCore.Components.Forms;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using Microsoft.AspNetCore.Mvc.Rendering;
-
-
 using System.Data;
-using EcommerceProjectDotNetCore.Model;
-using EcommerceProjectDotNetCore.NTier;
-using EcommerceProjectDotNetCore.Model;
-using EcommerceProjectDotNetCore.DAL;
 
 
 namespace EcommerceProjectDotNetCore.Pages.Admin
@@ -20,25 +18,39 @@ namespace EcommerceProjectDotNetCore.Pages.Admin
         private readonly ICategoryTblServices db;
         private readonly DbConnector dbConnector;
 
-        public SubCategoryFormAdminModel(ICategoryTblServices db, DbConnector dbConnector)
+        private readonly ISubCategoryTblServices sdb;
+
+        public SubCategoryFormAdminModel(ICategoryTblServices db, DbConnector dbConnector,ISubCategoryTblServices sdb)
         {
             this.db = db;
             this.dbConnector = dbConnector;
+            this.sdb = sdb;
 
         }
+
 
 
         [BindProperty]
         public SubCategoryTblDTO SubCategoryTblDTO { get; set; }
 
+        public string Message { get; set; }
+        public string Error { get; set; }
 
+        // start :-for category fill in sub category _______
         [BindProperty]
         public CategoryTblDTO CategoryTblDTO { get; set; }
 
-          public  List<SelectListItem> DropCategoryList { get; set; }
 
-        public async Task OnGet()
+            // Below Line for fill category in the subate
+        public  List<SelectListItem> DropCategoryList { get; set; }
+        // End :- for category fill in sub category ..
+
+
+
+        // 1. For Category DropDown List __________
+        public async Task<IActionResult> OnGet(int EditId)
         {
+            //start :- category fill in sub category
             var ResponseData = await dbConnector.GetData("select * from CategoryTbl");
 
             if (ResponseData.ContainsKey("Data"))
@@ -59,7 +71,76 @@ namespace EcommerceProjectDotNetCore.Pages.Admin
                     }
                 }
             }
+            //start :- category fill in sub category
+
+
+            //start :-edit
+
+            if (EditId > 0)
+            {
+                var responseData = await sdb.GetBySubCategoryId(EditId);
+
+                if (responseData != null)
+                {
+
+                    if (responseData.ContainsKey("Model"))
+                    {
+                        SubCategoryTblDTO = (SubCategoryTblDTO)responseData["Model"];
+
+                    }
+                    else if (responseData.ContainsKey("Error"))
+                    {
+                        Error = (string)responseData["Error"];
+                    }
+
+
+                }
+
+            }
+
+            return Page();
+            //end :-edit
 
         }
+
+        // End. For Category DropDown List __________
+
+
+
+        // start :- Insert Sub Category ___________
+
+        public async Task<IActionResult> OnPostCreateSubCategory()
+        {
+            var ResponseData = await sdb.AddSubCategory(SubCategoryTblDTO);
+            {
+                if(!string.IsNullOrEmpty(ResponseData))
+                {
+                    Message = ResponseData;
+                }
+                return Page();
+            }
+        }
+
+        // End Insert Sub Category ______________
+
+
+        // start :- Update SubCategory ____________________
+
+        public async Task<IActionResult> OnPostUpdateSubCategory()
+        {
+            var ResponseData = await sdb.UpdateSubCategory(SubCategoryTblDTO.SubCategoryId,SubCategoryTblDTO);
+        
+
+
+            if (!string.IsNullOrEmpty(ResponseData))
+            {
+                Message = ResponseData;
+
+            }
+            return Page();
+        }
+
+        // start :- Update SubCategory ____________________
     }
+
 }

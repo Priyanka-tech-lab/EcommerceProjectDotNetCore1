@@ -4,6 +4,8 @@
     Layout = "_Admin";
 }
 <!-- Content -->
+
+<form method="post">
 <div class="container-xxl flex-grow-1 container-p-y">
     <h4 class="fw-bold py-3 mb-4">
         <span class="text-muted fw-light">SubCategory /</span> Manage SubCategory
@@ -33,62 +35,34 @@
                         </tr>
                     </thead>
                     <tbody>
-                        <tr>
-                            <td>1</td>
-                            <td>5</td>
-                            <td><strong>Mountain Climbing</strong></td>
-                            <td>
-                                <img src="../assets/img/icons/mountain.png" alt="SubCategory Icon" width="40" height="40" class="rounded" />
-                            </td>
-                            <td>
-                                <button class="btn btn-sm btn-primary">
-                                    <i class="bx bx-edit-alt"></i> Edit
-                                </button>
-                            </td>
-                            <td>
-                                <button class="btn btn-sm btn-danger">
-                                    <i class="bx bx-trash"></i> Delete
-                                </button>
-                            </td>
-                        </tr>
+                       
+                        @if (Model.SubCategoryList != null)
+                        {
+                            @foreach (var SubCategory in Model.SubCategoryList)
+                            {
+                                <tr>
+                                    <td>@SubCategory.SubCategoryId</td>
+                                    <td>@SubCategory.CategoryId</td>
+                                    <td><strong>@SubCategory.SubCategory</strong></td>
+                                    <td>
+                                        <img src="@SubCategory.IconPath" width="70" height="70" class="rounded" />
+                                    </td>
+                                    <td>
+                                        <a asp-page="SubCategoryFormAdmin" asp-route-EditId="@SubCategory.SubCategoryId" class="btn btn-info">Edit</a>
+                                    </td>
+                                    <td>
+                                        <input class="btn btn-sm btn-danger" onclick="return confirm('Are You Sure Want to Delete Data?')" type="submit" asp-page-handler="Delete" asp-route-DeleteId="@SubCategory.SubCategoryId" value="Delete" />
 
-                        <tr>
-                            <td>2</td>
-                            <td>7</td>
-                            <td><strong>Scuba Diving</strong></td>
-                            <td>
-                                <img src="../assets/img/icons/diving.png" alt="SubCategory Icon" width="40" height="40" class="rounded" />
-                            </td>
-                            <td>
-                                <button class="btn btn-sm btn-primary">
-                                    <i class="bx bx-edit-alt"></i> Edit
-                                </button>
-                            </td>
-                            <td>
-                                <button class="btn btn-sm btn-danger">
-                                    <i class="bx bx-trash"></i> Delete
-                                </button>
-                            </td>
-                        </tr>
+                                    </td>
+                                </tr>
+                            }
+                            
+                        }
+                      
 
-                        <tr>
-                            <td>3</td>
-                            <td>9</td>
-                            <td><strong>Jungle Safari</strong></td>
-                            <td>
-                                <img src="../assets/img/icons/safari.png" alt="SubCategory Icon" width="40" height="40" class="rounded" />
-                            </td>
-                            <td>
-                                <button class="btn btn-sm btn-primary">
-                                    <i class="bx bx-edit-alt"></i> Edit
-                                </button>
-                            </td>
-                            <td>
-                                <button class="btn btn-sm btn-danger">
-                                    <i class="bx bx-trash"></i> Delete
-                                </button>
-                            </td>
-                        </tr>
+                       
+
+
                     </tbody>
                 </table>
             </div>
@@ -96,4 +70,6 @@
     </div>
     <!--/ SubCategory Table -->
 </div>
+
+</form>
 <!-- / Content -->
