@@ -4,17 +4,17 @@ namespace EcommerceProjectDotNetCore.Model
 {
     public class BrandTblDTO
     {
-        // 1.Start :- ________________________________________________Brand
+        // 1.Start :- ________________________________________________BrandId
 
         public int BrandId { get; set; }
         // 1.End :- BrandId
 
         // 2.Start :- Brand
         [Required(ErrorMessage = "Please Enter Brand")]
-        [RegularExpression(@"^[A-Za-z\s]{1,50}$", ErrorMessage = "please Enter Brand Alphabetic 1 to 50 size")]
+       // [RegularExpression(@"^[A-Za-z\s]{1,50}$", ErrorMessage = "please Enter Brand Alphabetic 1 to 50 size")]
 
         public string? Brand { get; set; }
-        // 2.End :- Category
+        // 2.End :- Brand
 
         // 3.Start :- ______________________________________________________Icon
 

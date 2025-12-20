@@ -5,6 +5,7 @@
 }
 
 <!-- Content -->
+<form method="post">
 <div class="container-xxl flex-grow-1 container-p-y">
     <h4 class="fw-bold py-3 mb-4">
         <span class="text-muted fw-light">ThirdCategory /</span> Manage ThirdCategory
@@ -35,65 +36,34 @@
                         </tr>
                     </thead>
                     <tbody>
-                        <tr>
-                            <td>1</td>
-                            <td>5</td>
-                            <td>2</td>
-                            <td><strong>Rock Trekking</strong></td>
-                            <td>
-                                <img src="../assets/img/icons/trekking.png" alt="ThirdCategory Icon" width="40" height="40" class="rounded" />
-                            </td>
-                            <td>
-                                <button class="btn btn-sm btn-primary">
-                                    <i class="bx bx-edit-alt"></i> Edit
-                                </button>
-                            </td>
-                            <td>
-                                <button class="btn btn-sm btn-danger">
-                                    <i class="bx bx-trash"></i> Delete
-                                </button>
-                            </td>
-                        </tr>
 
-                        <tr>
-                            <td>2</td>
-                            <td>7</td>
-                            <td>4</td>
-                            <td><strong>Deep Sea Diving</strong></td>
-                            <td>
-                                <img src="../assets/img/icons/sea.png" alt="ThirdCategory Icon" width="40" height="40" class="rounded" />
-                            </td>
-                            <td>
-                                <button class="btn btn-sm btn-primary">
-                                    <i class="bx bx-edit-alt"></i> Edit
-                                </button>
-                            </td>
-                            <td>
-                                <button class="btn btn-sm btn-danger">
-                                    <i class="bx bx-trash"></i> Delete
-                                </button>
-                            </td>
-                        </tr>
+                        @if (Model.ThirdCategoryList != null)
+                        {
+                            @foreach(var ThirdCategory in Model.ThirdCategoryList)
+                            {
+                                <tr>
+                                    <td>@ThirdCategory.ThirdCategoryId</td>
+                                    <td>@ThirdCategory.CategoryId</td>
+                                    <td>@ThirdCategory.SubCategoryId</td>
+                                    <td>@ThirdCategory.ThirdCategory</td>
+                                  
+                                    <td>
+                                        <img src="@ThirdCategory.IconPath" alt="ThirdCategory Icon" width="70" height="70" class="rounded" />
+                                    </td>
+                                    <td>
+                                        <a asp-page="ThirdCategoryFormAdmin" asp-route-EditId="@ThirdCategory.ThirdCategoryId" class="btn btn-info">Edit</a>
 
-                        <tr>
-                            <td>3</td>
-                            <td>9</td>
-                            <td>5</td>
-                            <td><strong>Night Jungle Walk</strong></td>
-                            <td>
-                                <img src="../assets/img/icons/jungle.png" alt="ThirdCategory Icon" width="40" height="40" class="rounded" />
-                            </td>
-                            <td>
-                                <button class="btn btn-sm btn-primary">
-                                    <i class="bx bx-edit-alt"></i> Edit
-                                </button>
-                            </td>
-                            <td>
-                                <button class="btn btn-sm btn-danger">
-                                    <i class="bx bx-trash"></i> Delete
-                                </button>
-                            </td>
-                        </tr>
+                                    </td>
+                                    <td>
+                                        <input class="btn btn-sm btn-danger" onclick="return confirm('Are You Sure Want to Delete Data?')" type="submit" asp-page-handler="Delete" asp-route-DeleteId="@ThirdCategory.ThirdCategoryId" value="Delete" />
+
+                                    </td>
+                                </tr>
+                            }
+                        }
+                      
+
+        
                     </tbody>
                 </table>
             </div>
@@ -101,4 +71,6 @@
     </div>
     <!--/ ThirdCategory Table -->
 </div>
+
+</form>>
 <!-- / Content -->

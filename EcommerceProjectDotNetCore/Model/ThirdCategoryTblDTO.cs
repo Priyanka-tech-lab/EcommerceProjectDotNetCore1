@@ -25,7 +25,7 @@ namespace EcommerceProjectDotNetCore.Model
 
         // Start :- ________________________________________________ThirdCategory
         [Required(ErrorMessage = "Please Enter Third Category")]
-        [RegularExpression(@"^[A-Za-z\s]{1,50}$", ErrorMessage = "Please Enter Third Category Alphabetic 1 to 50 size")]
+      //  [RegularExpression(@"^[A-Za-z\s]", ErrorMessage = "Please Enter Third Category Alphabetic 1 to 50 size")]
         public string? ThirdCategory { get; set; }
         // End :- _________________________________________________ThirdCategory
 

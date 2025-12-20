@@ -1,5 +1,6 @@
 ﻿using EcommerceProjectDotNetCore.DAL;
 using EcommerceProjectDotNetCore.Model;
+using Microsoft.AspNetCore.Hosting;
 using Microsoft.Data.SqlClient;
 using System.Data;
 
@@ -23,11 +24,13 @@ namespace EcommerceProjectDotNetCore.NTier
     {
 
         private readonly DbConnector db;
+        private readonly IWebHostEnvironment webHostEnvironment;
 
-        public ThirdCategoryTblServices(DbConnector db)
+        public ThirdCategoryTblServices(DbConnector db, IWebHostEnvironment webHostEnvironment)
         {
             this.db = db;
-
+            this.webHostEnvironment = webHostEnvironment;
+           
         }
 
         //1. Start Insert SubCategory_________________________________
@@ -65,12 +68,33 @@ namespace EcommerceProjectDotNetCore.NTier
                     return Data["Error"].ToString();
                 }
 
+                if (Model.Icon != null)
+                {
+
+                    if (Model.Icon.Length > 0)
+                    {
+                        string ImageName = System.DateTime.Now.ToString("ddMMyyymmhhfffff");
+                        string Extension = Path.GetExtension(Model.Icon.FileName);
+                        string NewName = ImageName + Extension;
+
+                        FileStream fs = new FileStream(Path.Combine(webHostEnvironment.WebRootPath, "img", NewName), FileMode.Create);
+                        Model.Icon.CopyTo(fs);
+                        fs.Close();
+                        fs.Dispose();
+
+                        Model.IconPath = "/img/" + NewName;
+
+
+                    }
+
+                }
+
                 // for if category already exist
-                var returnResponse = await db.InsertUpdateDelete("Insert into ThirdCategoryTbl values(@CategoryId,@SubCategoryId,@ThirdCategory,@Icon,@Status,GETDATE())", new SqlParameter[] {
+                var returnResponse = await db.InsertUpdateDelete("Insert into ThirdCategoryTbl(CategoryId,SubCategoryId, ThirdCategory, Icon, Status, EntryDate) values(@CategoryId,@SubCategoryId,@ThirdCategory,@Icon,@Status,GETDATE())", new SqlParameter[] {
                  new SqlParameter("@CategoryId",Model.CategoryId),
                  new SqlParameter("@SubCategoryId",Model.SubCategoryId),
                  new SqlParameter("@ThirdCategory",Model.ThirdCategory),
-                 new SqlParameter("@Icon",Model.Icon),
+                 new SqlParameter("@Icon",Model.IconPath),
                  new SqlParameter("@Status",Model.Status),
       });
                 if (returnResponse.ContainsKey("Status"))
@@ -153,7 +177,7 @@ namespace EcommerceProjectDotNetCore.NTier
             try
             {
 
-                var returnResponse = await db.InsertUpdateDelete("select * From ThirdCategoryTbl");
+                var returnResponse = await db.GetData("select * From ThirdCategoryTbl");
 
                 if (returnResponse.ContainsKey("Data"))
                 {
@@ -165,6 +189,7 @@ namespace EcommerceProjectDotNetCore.NTier
                         {
                             ThirdCateList.Add(new ThirdCategoryTblDTO()
                             {
+                                ThirdCategoryId = Convert.ToInt32(row["ThirdCategoryId"]),
                                 CategoryId = Convert.ToInt32(row["CategoryId"]),
                                 SubCategoryId = Convert.ToInt32(row["SubCategoryId"]),
                                 ThirdCategory = row["ThirdCategory"].ToString(),
@@ -174,11 +199,12 @@ namespace EcommerceProjectDotNetCore.NTier
 
                             });
 
-                            return new Dictionary<string, object>()
-                            {
-                                {"CateList",ThirdCateList }
-                            };
+                          
                         }
+                        return new Dictionary<string, object>()
+                            {
+                                {"ThirdCateList",ThirdCateList }
+                            };
                     }
 
                 }
@@ -244,11 +270,22 @@ namespace EcommerceProjectDotNetCore.NTier
                 {
                     return Data["Error"].ToString();
                 }
+                if (Model.Icon != null)
+                {
+                    string ImgName = DateTime.Now.ToString("ddMMyyyyhhmmssfff");
+                    string Ext = Path.GetExtension(Model.Icon.FileName);
+                    string NewName = ImgName + Ext;
 
+                    FileStream fs = new FileStream(Path.Combine(webHostEnvironment.WebRootPath, "img", NewName), FileMode.Create);
+                    Model.Icon.CopyTo(fs);
+                    fs.Close();
+                    Model.IconPath = "/img/" + NewName;
+                }
                 var returnResponse = await db.InsertUpdateDelete("Update ThirdCategoryTbl Set CategoryId=@CategoryId,SubCategoryId=@SubCategoryId,ThirdCategory=@ThirdCategory,Icon=@Icon,Status=@Status Where ThirdCategoryId=@ThirdCateId", new SqlParameter[] {
                     new SqlParameter("@CategoryId",Model.CategoryId),
                     new SqlParameter("@SubCategoryId",Model.SubCategoryId),
-                    new SqlParameter("@Icon",Model.Icon),
+                     new SqlParameter("@ThirdCategory", Model.ThirdCategory),
+                    new SqlParameter("@Icon",Model.IconPath),
                     new SqlParameter("@Status",Model.Status),
                     new SqlParameter("@ThirdCateId",ThirdCateId)
                 });

@@ -6,7 +6,7 @@
 
 <!-- Content -->
 <!-- Form -->
-<form id="formAddSubCategory" class="mb-3" action="#" method="POST" enctype="multipart/form-data">
+<form id="formAddSubCategory" class="mb-3" method="POST" enctype="multipart/form-data">
 <div class="container-xxl">
     <div class="authentication-wrapper authentication-basic container-p-y">
         <div class="authentication-inner">
@@ -46,15 +46,16 @@
                     <h4 class="mb-2 text-center">Add New ThirdCategory 🗂️</h4>
                         <p class="mb-4 text-center">Easily manage your ThirdCategory details below</p>
 
-           
+                        <input type="hidden" asp-for="ThirdCategoryTblDTO.ThirdCategoryId" />
+
 
                         <!-- Category Id -->
                         <div class="mb-3">
                             <label  class="form-label">Category Id</label>
-                            <select asp-for="ThirdCategoryTblDTO.CategoryId" class="form-select">
+                            <select id="dropCat" asp-for="ThirdCategoryTblDTO.CategoryId" class="form-select" asp-items="Model.DropCategoryList">
                                 @* <option value="0" selected>Select Status</option> *@
-                                <option value="Cat1">Cat1</option>
-                                <option value="Cat2">Cat2</option>
+                               @*  <option value="Cat1">Cat1</option>
+                                <option value="Cat2">Cat2</option> *@
                             </select>
                              <span class="text-danger" asp-validation-for="ThirdCategoryTblDTO.CategoryId"></span>
                         </div>
@@ -62,17 +63,22 @@
                         <!-- SubCategory Id -->
                         <div class="mb-3">
                             <label class="form-label">SubCategory Id</label>
-                            <select asp-for="ThirdCategoryTblDTO.SubCategoryId" class="form-select" >
+                            <select id="dropSubCategory" asp-for="ThirdCategoryTblDTO.SubCategoryId" class="form-select" >
                                 @* <option value="0" selected>Select Status</option> *@
-                                <option value="subCat1">subCat1</option>
-                                <option value="subCat2">subCat2</option>
+                               
                             </select>
                             <span class="text-danger" asp-validation-for="ThirdCategoryTblDTO.SubCategoryId"></span>
                         </div>
 
+
+                       @*  Here Use Hidden Field For SubCategoryId to retain value during edit *@
+                        <input type="hidden" id="hdnSubCategoryId"
+                               value="@Model.ThirdCategoryTblDTO?.SubCategoryId" />
+                        @*  Here Use Hidden Field For SubCategoryId to retain value during edit *@
+
                         <!-- ThirdCategory Name -->
                         <div class="mb-3">
-                            <label class="form-label">SubCategory Name</label>
+                            <label class="form-label">ThirdCategory Name</label>
                             <input type="text" asp-for="ThirdCategoryTblDTO.ThirdCategory" class="form-control" placeholder="Enter Thirdcategory name" />
                             <span class="text-danger" asp-validation-for="ThirdCategoryTblDTO.ThirdCategory"></span>
                         </div>
@@ -84,6 +90,12 @@
                             <span class="text-danger" asp-validation-for="ThirdCategoryTblDTO.Icon"></span>
                             @*  <input asp-for="RegModel.FileUpload" /> *@
                            @*  <small class="text-muted">Use icon classes from your icon set (Boxicons, FontAwesome, etc.)</small> *@
+
+                            <!--  @* Show image only when editing *@ -->
+                            @if (Model.ThirdCategoryTblDTO != null && !string.IsNullOrEmpty(Model.ThirdCategoryTblDTO.IconPath))
+                            {
+                                <img src="@Model.ThirdCategoryTblDTO.IconPath" height="100" width="100" class="mt-2 rounded border" />
+                            }
                         </div>
 
                         <!-- Status -->
@@ -99,17 +111,43 @@
 
                         <!-- Submit -->
                        @*  <button class="btn btn-primary d-grid w-100">Add Category</button> *@
-                        <input type="submit" name="BtnSaveThirdCat" value="Add ThirdCategory" class="btn btn-primary d-grid w-100" />
+
+                        @if (string.IsNullOrEmpty(Request.Query["EditId"].ToString()))
+                        {
+                            <!-- Submit -->
+                            @*  <button class="btn btn-primary d-grid w-100">Add Category</button> *@
+                            <input type="submit" name="BtnSaveThirdCat" value="Add ThirdCategory" asp-page-handler="CreateThirdCategory" class="btn btn-primary d-grid w-100" />
+
+                        }
+
+                        else
+                        {
+                            <input type="submit" name="BtnSaveThirdCat" value="Update ThirdCategory" asp-page-handler="UpdateThirdCategory" class="btn btn-primary d-grid w-100" />
+
+                        }
                 
 
                     <p class="text-center mb-0">
-                        <a href="category-list.html" class="text-decoration-none" style="color:#696cff;">
-                            View All SubCategories
+                            <a asp-area="" asp-page="/Admin/ThirdCategoryManageAdmin" class="text-decoration-none" style="color:#696cff;">
+                            View All  ThirdCategories
                         </a>
                     </p>
                 </div>
             </div>
             <!-- /Add Category Card -->
+                <!-- /Add Category Card -->
+                @if (!string.IsNullOrEmpty(Model.Message))
+                {
+                    <div class="alert alert-success">
+                        @Model.Message
+                    </div>
+                }
+                @if (!string.IsNullOrEmpty(Model.Error))
+                {
+                    <div class="alert alert-error">
+                        @Model.Error
+                    </div>
+                }
         </div>
     </div>
 </div>
@@ -120,4 +158,44 @@
     <script src="~/lib/jquery-validation/dist/jquery.validate.min.js"></script>
     <script src="~/lib/jquery-validation-unobtrusive/jquery.validate.unobtrusive.min.js"></script>
 
+}
+
+
+@* Start :-  this for fill subcategory acording to category select using api *@
+
+@* @section JavascriptContentApi
+{
+    <script src="~/AjaxCall/FillDropsAjaxCall.js"></script>
+
+    <script>
+        $("#dropCat").change(()=>{
+            var CatId = $("#dropCat").val();
+          //  console.log(CatId);
+           FillSubCategoryByCategory(CatId);
+        });
+    </script>
+} *@
+@* Start :-  this for fill subcategory acording to category select using api *@
+@section JavascriptContentApi
+{
+    <script src="~/AjaxCall/FillDropsAjaxCall.js"></script>
+
+    <script>
+
+        // Note :- then edit automaticall FillSubCategoryByCategory 
+        $(document).ready(function () {
+            var catId = $("#dropCat").val();
+            if (catId) {
+                FillSubCategoryByCategory(catId); // edit time auto call
+            }
+        });
+
+
+      // Note   here is the change event for category dropdown :- if Selection category then according to subcategory fill
+        $("#dropCat").change(() => {
+            var CatId = $("#dropCat").val();
+             //  console.log(CatId);
+            FillSubCategoryByCategory(CatId);
+        });
+    </script>
 }
