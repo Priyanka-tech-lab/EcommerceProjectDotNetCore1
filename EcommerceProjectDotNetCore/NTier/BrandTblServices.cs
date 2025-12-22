@@ -24,10 +24,12 @@ namespace EcommerceProjectDotNetCore.NTier
     public class BrandTblServices : IBrandServices
     {
         private readonly DbConnector db;
+        private readonly IWebHostEnvironment webHostEnvironment;
 
-        public BrandTblServices(DbConnector db)
+        public BrandTblServices(DbConnector db, IWebHostEnvironment webHostEnvironment)
         {
             this.db = db;
+            this.webHostEnvironment = webHostEnvironment;
         }
 
 
@@ -65,11 +67,31 @@ namespace EcommerceProjectDotNetCore.NTier
                 {
                     return Data["Error"].ToString();
                 }
+                // For Image Upload
+                if (Model.Icon != null)
+                {
 
+                    if (Model.Icon.Length > 0)
+                    {
+                        string ImageName = System.DateTime.Now.ToString("ddMMyyymmhhfffff");
+                        string Extension = Path.GetExtension(Model.Icon.FileName);
+                        string NewName = ImageName + Extension;
+
+                        FileStream fs = new FileStream(Path.Combine(webHostEnvironment.WebRootPath, "img", NewName), FileMode.Create);
+                        Model.Icon.CopyTo(fs);
+                        fs.Close();
+                        fs.Dispose();
+
+                        Model.IconPath = "/img/" + NewName;
+
+
+                    }
+
+                }
                 // for if category already exist
                 var returnResponse = await db.InsertUpdateDelete("Insert into BrandTbl values(@Brand,@Icon,@Status,GETDATE())", new SqlParameter[] {
                     new SqlParameter("@Brand",Model.Brand),
-                    new SqlParameter("@Icon",Model.Icon),
+                    new SqlParameter("@Icon",Model.IconPath),
                     new SqlParameter("@Status",Model.Status),
                 });
                 if (returnResponse.ContainsKey("Status"))
@@ -151,7 +173,7 @@ namespace EcommerceProjectDotNetCore.NTier
             try
             {
 
-                var returnResponse = await db.InsertUpdateDelete("select * From BrandTbl");
+                var returnResponse = await db.GetData("select * From BrandTbl");
 
                 if (returnResponse.ContainsKey("Data"))
                 {
@@ -172,11 +194,12 @@ namespace EcommerceProjectDotNetCore.NTier
 
                             });
 
-                            return new Dictionary<string, object>()
+                            
+                        }
+                        return new Dictionary<string, object>()
                             {
                                 {"BrandList",BrandList }
                             };
-                        }
                     }
 
                 }
@@ -242,7 +265,18 @@ namespace EcommerceProjectDotNetCore.NTier
                 {
                     return Data["Error"].ToString();
                 }
+                // Upload new image only if selected
+                if (Model.Icon != null)
+                {
+                    string ImgName = DateTime.Now.ToString("ddMMyyyyhhmmssfff");
+                    string Ext = Path.GetExtension(Model.Icon.FileName);
+                    string NewName = ImgName + Ext;
 
+                    FileStream fs = new FileStream(Path.Combine(webHostEnvironment.WebRootPath, "img", NewName), FileMode.Create);
+                    Model.Icon.CopyTo(fs);
+                    fs.Close();
+                    Model.IconPath = "/img/" + NewName;
+                }
                 var returnResponse = await db.InsertUpdateDelete("Update BrandTbl Set Brand=@Brand,Icon=@Icon,Status=@Status Where BrandId=@BrandId", new SqlParameter[] {
                     new SqlParameter("@Brand",Model.Brand),
                     new SqlParameter("@Icon",Model.Icon),

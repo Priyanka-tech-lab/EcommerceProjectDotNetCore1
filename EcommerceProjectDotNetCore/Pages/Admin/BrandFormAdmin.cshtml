@@ -6,7 +6,7 @@
 
 <!-- Content -->
 <!-- Form -->
-<form id="formAddBrand" class="mb-3" action="#" method="POST" enctype="multipart/form-data">
+<form id="formAddBrand" class="mb-3"  method="POST" enctype="multipart/form-data">
     <div class="container-xxl">
         <div class="authentication-wrapper authentication-basic container-p-y">
             <div class="authentication-inner">
@@ -77,17 +77,30 @@
 
                         <!-- Submit -->
                         @*  <button class="btn btn-primary d-grid w-100">Add Brand</button> *@
-                        <input type="submit" name="BtnSaveCat" value="Add Brand" class="btn btn-primary d-grid w-100" />
+                        <input type="submit" name="BtnSaveCat" asp-page-handler="CreateBrand" value="Add Brand" class="btn btn-primary d-grid w-100" />
 
 
                         <p class="text-center mb-0">
-                            <a href="Brand-list.html" class="text-decoration-none" style="color:#696cff;">
+                            <a asp-page="/Admin/BrandManageAdmin" class="text-decoration-none" style="color:#696cff;">
                                 View All Brand
                             </a>
                         </p>
                     </div>
                 </div>
                 <!-- /Add Brand Card -->
+                <!-- /Add Category Card -->
+                @if (!string.IsNullOrEmpty(Model.Message))
+                {
+                    <div class="alert alert-success">
+                        @Model.Message
+                    </div>
+                }
+                @if (!string.IsNullOrEmpty(Model.Error))
+                {
+                    <div class="alert alert-error">
+                        @Model.Error
+                    </div>
+                }
             </div>
         </div>
     </div>

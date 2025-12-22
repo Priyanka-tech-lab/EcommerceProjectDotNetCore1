@@ -20,11 +20,13 @@ builder.Services.AddSingleton<DbConnector>();
 builder.Services.AddScoped<CategoryTblServices>();
 builder.Services.AddScoped<SubCategoryTblServices>();
 builder.Services.AddScoped<ThirdCategoryTblServices>();
+builder.Services.AddScoped<BrandTblServices>();
 builder.Services.AddControllers();
 
 builder.Services.AddScoped<ICategoryTblServices, CategoryTblServices>();
 builder.Services.AddScoped<ISubCategoryTblServices, SubCategoryTblServices>();
 builder.Services.AddScoped<IThirdCategoryTblServices, ThirdCategoryTblServices>();
+builder.Services.AddScoped<IBrandServices, BrandTblServices>();
 
 
 

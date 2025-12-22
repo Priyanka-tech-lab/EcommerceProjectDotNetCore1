@@ -19,7 +19,7 @@
                 Add Brand
             </a>
         </div>
-
+         <form method="post">
         <div class="card-body">
             <div class="table-responsive text-nowrap">
                 <table class="table table-bordered align-middle text-center">
@@ -28,86 +28,50 @@
                             <th>BrandId</th>
                             <th>Brand Name</th>
                             <th>Logo</th>
+                            <th>EntryDate</th>
                             <th>Edit</th>
                             <th>Delete</th>
                         </tr>
                     </thead>
                     <tbody>
-                        <tr>
-                            <td>1</td>
-                            <td><strong>Yamaha</strong></td>
-                            <td>
-                                <img src="../assets/img/brands/yamaha.png" alt="Yamaha Logo" width="40" height="40" class="rounded" />
-                            </td>
-                            <td>
-                                <button class="btn btn-sm btn-primary">
-                                    <i class="bx bx-edit-alt"></i> Edit
-                                </button>
-                            </td>
-                            <td>
-                                <button class="btn btn-sm btn-danger">
-                                    <i class="bx bx-trash"></i> Delete
-                                </button>
-                            </td>
-                        </tr>
 
-                        <tr>
-                            <td>2</td>
-                            <td><strong>Honda</strong></td>
-                            <td>
-                                <img src="../assets/img/brands/honda.png" alt="Honda Logo" width="40" height="40" class="rounded" />
-                            </td>
-                            <td>
-                                <button class="btn btn-sm btn-primary">
-                                    <i class="bx bx-edit-alt"></i> Edit
-                                </button>
-                            </td>
-                            <td>
-                                <button class="btn btn-sm btn-danger">
-                                    <i class="bx bx-trash"></i> Delete
-                                </button>
-                            </td>
-                        </tr>
+                        @if (Model.BrandList != null)
+                        {
+                            @foreach (var brand in Model.BrandList)
+                            {
+                                <tr>
+                                    <td>@brand.BrandId</td>
+                                    <td><strong>@brand.Brand</strong></td>
+                                    <td>
+                                        @*  <img src="../assets/img/icons/adventure.png" alt="Adventure Icon"  /> *@
+                                        <img src="@brand.IconPath" width="70" height="70" class="rounded" />
+                                    </td>
 
-                        <tr>
-                            <td>3</td>
-                            <td><strong>Royal Enfield</strong></td>
-                            <td>
-                                <img src="../assets/img/brands/royal.png" alt="Royal Enfield Logo" width="40" height="40" class="rounded" />
-                            </td>
-                            <td>
-                                <button class="btn btn-sm btn-primary">
-                                    <i class="bx bx-edit-alt"></i> Edit
-                                </button>
-                            </td>
-                            <td>
-                                <button class="btn btn-sm btn-danger">
-                                    <i class="bx bx-trash"></i> Delete
-                                </button>
-                            </td>
-                        </tr>
+                                    <td>@brand.EntryDate</td>
+                                    <td>
+                                        @*  <button class="btn btn-sm btn-primary">
+                                            <i class="bx bx-edit-alt"></i> Edit
+                                        </button> *@
 
-                        <tr>
-                            <td>4</td>
-                            <td><strong>TVS</strong></td>
-                            <td>
-                                <img src="../assets/img/brands/tvs.png" alt="TVS Logo" width="40" height="40" class="rounded" />
-                            </td>
-                            <td>
-                                <button class="btn btn-sm btn-primary">
-                                    <i class="bx bx-edit-alt"></i> Edit
-                                </button>
-                            </td>
-                            <td>
-                                <button class="btn btn-sm btn-danger">
-                                    <i class="bx bx-trash"></i> Delete
-                                </button>
-                            </td>
-                        </tr>
+                                        <a asp-page="BrandFormAdmin" asp-route-EditId="@brand.BrandId" class="btn btn-info">Edit</a>
+                                    </td>
+                                    <td>
+                                        @*    <button class="btn btn-sm btn-danger">
+                                            <i class="bx bx-trash"></i> Delete
+                                        </button> *@
+
+                                        <input class="btn btn-sm btn-danger" onclick="return confirm('Are You Sure Want to Delete Data?')" type="submit" asp-page-handler="Delete" asp-route-DeleteId="@brand.BrandId" value="Delete" />
+                                    </td>
+                                </tr>
+                            }
+
+                        }
+
                     </tbody>
                 </table>
             </div>
         </div>
+        </form>
     </div>
     <!--/ Brand Table -->
 
