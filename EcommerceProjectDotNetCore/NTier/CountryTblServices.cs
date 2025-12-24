@@ -9,7 +9,7 @@ using System.Data;
 
 namespace EcommerceProjectDotNetCore.NTier
 {
-    public interface ICountryServices
+    public interface ICountryTblServices
     {
         Task<string> AddCountry(CountryTblDTO Model);
 
@@ -21,7 +21,7 @@ namespace EcommerceProjectDotNetCore.NTier
     }
 
 
-    public class CountryTblServices : ICountryServices
+    public class CountryTblServices : ICountryTblServices
     {
         private readonly DbConnector db;
 
@@ -45,7 +45,7 @@ namespace EcommerceProjectDotNetCore.NTier
                 // for if category already exist
                 var Data = await db.GetData("Select * from CountryTbl Where CountryName = @CountryName", new SqlParameter[]
                 {
-                    new SqlParameter("@Country",Model.CountryName)
+                    new SqlParameter("@CountryName",Model.CountryName)
                 });
 
                 if (Data.ContainsKey("Data"))
@@ -113,7 +113,7 @@ namespace EcommerceProjectDotNetCore.NTier
 
                             CountryyTblDTO.CountryName = editDt.Rows[0]["CountryName"].ToString();
                             CountryyTblDTO.CountryCode = editDt.Rows[0]["CountryCode"].ToString();
-                            CountryyTblDTO.CountryPhoneCode = editDt.Rows[0]["CountryPhoneCode"].ToString();
+                            CountryyTblDTO.CountryPhoneCode = Convert.ToInt32(editDt.Rows[0]["CountryPhoneCode"].ToString());
                             CountryyTblDTO.Status = editDt.Rows[0]["Status"].ToString();
                             CountryyTblDTO.CountryId = Convert.ToInt32(editDt.Rows[0]["CountryId"].ToString());
                             return new Dictionary<string, object>() {
@@ -153,7 +153,7 @@ namespace EcommerceProjectDotNetCore.NTier
             try
             {
 
-                var returnResponse = await db.InsertUpdateDelete("select * From CountryTbl");
+                var returnResponse = await db.GetData("select * From CountryTbl");
 
                 if (returnResponse.ContainsKey("Data"))
                 {
@@ -169,17 +169,18 @@ namespace EcommerceProjectDotNetCore.NTier
                                 CountryId = Convert.ToInt32(row["CountryId"]),
                                 CountryName = row["CountryName"].ToString(),
                                 CountryCode = row["CountryCode"].ToString(),
-                                CountryPhoneCode = row["CountryPhoneCode"].ToString(),
+                                CountryPhoneCode = Convert.ToInt32(row["CountryPhoneCode"].ToString()),
                                 Status = row["Status"].ToString(),
                                 EntryDate = Convert.ToDateTime(row["EntryDate"])
 
                             });
 
-                            return new Dictionary<string, object>()
+                           
+                        }
+                        return new Dictionary<string, object>()
                             {
                                 {"CountryList", CountryList}
                             };
-                        }
                     }
 
                 }

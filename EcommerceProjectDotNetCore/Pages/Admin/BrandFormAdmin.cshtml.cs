@@ -22,8 +22,26 @@ namespace EcommerceProjectDotNetCore.Pages.Admin
         public string Message { get; set; }
         public string Error { get; set; }
 
-        public void OnGet()
+        public async Task<IActionResult> OnGet(int EditId)
         {
+            if (EditId > 0)
+            {
+                var responseData = await db.GetByBrandId(EditId);
+                if (responseData != null)
+                {
+                    if (responseData.ContainsKey("Model"))
+                    {
+                        BrandTblDTO = (BrandTblDTO)responseData["Model"];
+                    }
+                    else if (responseData.ContainsKey("Error"))
+                    {
+                        Error = (string)responseData["Error"];
+                    }
+
+                }
+
+            }
+            return Page();
         }
 
         // 1.Start :- ________________________________________________ OnPostCreateBrand
@@ -41,5 +59,24 @@ namespace EcommerceProjectDotNetCore.Pages.Admin
         }
 
         // 1.End :- ________________________________________________ OnPostCreateBrand
+
+        // Start :- Update Brand ____________________   
+
+        public async Task<IActionResult> OnPostUpdateBrand()
+        {
+            var responseData = await db.UpdateBrand(BrandTblDTO.BrandId, BrandTblDTO);
+
+            {
+                if (!string.IsNullOrEmpty(responseData))
+                {
+                    Message = responseData;
+                }
+                return Page();
+            }
+
+
+        }
+
+        //End :- Update Brand ______________________
     }
 }

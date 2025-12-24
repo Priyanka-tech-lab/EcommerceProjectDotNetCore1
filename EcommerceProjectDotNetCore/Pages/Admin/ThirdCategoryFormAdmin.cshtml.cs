@@ -24,8 +24,6 @@ namespace EcommerceProjectDotNetCore.Pages.Admin
             this.tdb = tdb;
         }
 
-
-
         [BindProperty]
         public ThirdCategoryTblDTO ThirdCategoryTblDTO { get; set; }
 

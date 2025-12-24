@@ -58,10 +58,21 @@
                         <!-- Brand Icon -->
                         <div class="mb-3">
                             <label class="form-label">Brand Icon</label>
+
                             <input asp-for="BrandTblDTO.Icon" class="form-control" placeholder="Enter icon class (e.g. bx bx-car)" />
+
+                            <input type="hidden" asp-for="BrandTblDTO.BrandId" />
                             <span class="text-danger" asp-validation-for="BrandTblDTO.Icon"></span>
-                            @*  <input asp-for="RegModel.FileUpload" /> *@
-                            @*  <small class="text-muted">Use icon classes from your icon set (Boxicons, FontAwesome, etc.)</small> *@
+
+
+                            <!--  @* Show image only when editing *@ -->
+                            @if (Model.BrandTblDTO != null && !string.IsNullOrEmpty(Model.BrandTblDTO.IconPath))
+                            {
+                                <img src="@Model.BrandTblDTO.IconPath" height="100" width="100" class="mt-2 rounded border" />
+                            }
+
+                         
+
                         </div>
 
                         <!-- Status -->
@@ -77,8 +88,20 @@
 
                         <!-- Submit -->
                         @*  <button class="btn btn-primary d-grid w-100">Add Brand</button> *@
-                        <input type="submit" name="BtnSaveCat" asp-page-handler="CreateBrand" value="Add Brand" class="btn btn-primary d-grid w-100" />
+                     
 
+                        @if (string.IsNullOrEmpty(Request.Query["EditId"].ToString()))
+                        {
+                            @*  <button class="btn btn-primary d-grid w-100">Add Category</button> *@
+                            <input type="submit" name="BtnSaveCat" asp-page-handler="CreateBrand" value="Add Brand" class="btn btn-primary d-grid w-100" />
+
+                        }
+
+                        else
+                        {
+                            <input type="submit" name="BtnSaveCat" value="Update Brand" asp-page-handler="UpdateBrand" class="btn btn-primary d-grid w-100" />
+
+                        }
 
                         <p class="text-center mb-0">
                             <a asp-page="/Admin/BrandManageAdmin" class="text-decoration-none" style="color:#696cff;">

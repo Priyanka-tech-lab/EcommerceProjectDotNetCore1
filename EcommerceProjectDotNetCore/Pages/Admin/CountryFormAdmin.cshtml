@@ -6,7 +6,7 @@
 
 <!-- Content -->
 <!-- Form -->
-<form id="formAddCountry" class="mb-3" action="#" method="POST" enctype="multipart/form-data">
+<form id="formAddCountry" class="mb-3"  method="POST" enctype="multipart/form-data">
     <div class="container-xxl">
         <div class="authentication-wrapper authentication-basic container-p-y">
             <div class="authentication-inner">
@@ -47,7 +47,7 @@
                         <p class="mb-4 text-center">Easily manage your Country details below</p>
 
 
-
+                        <input type="hidden" asp-for="CountryTblDTO.CountryId" />
                         <!-- Country Name -->
                         <div class="mb-3">
                             <label class="form-label">Country Name</label>
@@ -60,6 +60,13 @@
                             <label class="form-label">Country Code</label>
                             <input type="text" asp-for="CountryTblDTO.CountryCode" class="form-control" placeholder="Enter Country code" />
                             <span class="text-danger" asp-validation-for="CountryTblDTO.CountryCode"></span>
+                        </div>
+
+                        <!-- Country Code -->
+                        <div class="mb-3">
+                            <label class="form-label">Country Phone Code</label>
+                            <input type="text" asp-for="CountryTblDTO.CountryPhoneCode" class="form-control" placeholder="Enter Phone code" />
+                            <span class="text-danger" asp-validation-for="CountryTblDTO.CountryPhoneCode"></span>
                         </div>
 
                       
@@ -77,17 +84,42 @@
 
                         <!-- Submit -->
                         @*  <button class="btn btn-primary d-grid w-100">Add Country</button> *@
-                        <input type="submit" name="BtnSaveCat" value="Add Country" class="btn btn-primary d-grid w-100" />
+                        @if (string.IsNullOrEmpty(Request.Query["EditId"].ToString()))
+                        {
+                            @*  <button class="btn btn-primary d-grid w-100">Add Category</button> *@
+                            <input type="submit" name="BtnSaveCat" value="Add Country" asp-page-handler="CreateCountry" class="btn btn-primary d-grid w-100" />
+
+                        }
+
+                        else
+                        {
+                            <input type="submit" name="BtnSaveCat" value="Update Country" asp-page-handler="UpdateCountry" class="btn btn-primary d-grid w-100" />
+
+                        }
+
+
 
 
                         <p class="text-center mb-0">
-                            <a href="Country-list.html" class="text-decoration-none" style="color:#696cff;">
+                            <a asp-area="" asp-page="/Admin/CountryManageAdmin" class="text-decoration-none" style="color:#696cff;">
                                 View All Categories
                             </a>
                         </p>
                     </div>
                 </div>
                 <!-- /Add Country Card -->
+                @if (!string.IsNullOrEmpty(Model.Message))
+                {
+                    <div class="alert alert-success">
+                        @Model.Message
+                    </div>
+                }
+                @if (!string.IsNullOrEmpty(Model.Error))
+                {
+                    <div class="alert alert-error">
+                        @Model.Error
+                    </div>
+                }
             </div>
         </div>
     </div>

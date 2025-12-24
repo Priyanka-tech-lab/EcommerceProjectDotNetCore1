@@ -6,7 +6,7 @@
 
 <!-- Content -->
 <!-- Form -->
-<form id="formAddSubCategory" class="mb-3" action="#" method="POST" enctype="multipart/form-data">
+<form id="formAddSubCategory" class="mb-3" method="POST" enctype="multipart/form-data">
     <div class="container-xxl">
         <div class="authentication-wrapper authentication-basic container-p-y">
             <div class="authentication-inner">
@@ -51,21 +51,21 @@
                         <!-- Category Id -->
                         <div class="mb-3">
                             <label class="form-label">Category Id</label>
-                            <select asp-for="ProductTblDTO.CategoryId" class="form-select">
+                            <select id="dropCat" asp-for="ProductTblDTO.CategoryId" class="form-select" asp-items="Model.DropCategoryList">
                                 @* <option value="0" selected>Select Status</option> *@
-                                <option value="Cat1">Cat1</option>
-                                <option value="Cat2">Cat2</option>
+                               
                             </select>
                             <span class="text-danger" asp-validation-for="ProductTblDTO.CategoryId"></span>
                         </div>
 
+
+                     
                         <!-- SubCategory Id -->
                         <div class="mb-3">
                             <label class="form-label">SubCategory Id</label>
-                            <select asp-for="ProductTblDTO.SubCategoryId" class="form-select">
+                            <select id="dropSubCategory" asp-for="ProductTblDTO.SubCategoryId" class="form-select">
                                 @* <option value="0" selected>Select Status</option> *@
-                                <option value="subCat1">subCat1</option>
-                                <option value="subCat2">subCat2</option>
+                               
                             </select>
                             <span class="text-danger" asp-validation-for="ProductTblDTO.SubCategoryId"></span>
                         </div>
@@ -73,10 +73,9 @@
                         <!-- ThirdCategory Id -->
                         <div class="mb-3">
                             <label class="form-label">ThirdCategory Id</label>
-                            <select asp-for="ProductTblDTO.ThirdCategoryId" class="form-select">
+                            <select id="dropThirdCategory" asp-for="ProductTblDTO.ThirdCategoryId" class="form-select">
                                 @* <option value="0" selected>Select Status</option> *@
-                                <option value="thirdCat1">thirdCat1</option>
-                                <option value="thirdCat2">thirdCat2</option>
+                              
                             </select>
                             <span class="text-danger" asp-validation-for="ProductTblDTO.ThirdCategoryId"></span>
                         </div>
@@ -98,10 +97,9 @@
                         <!-- Brand -->
                         <div class="mb-3">
                             <label class="form-label">Brand</label>
-                            <select asp-for="ProductTblDTO.BrandId" class="form-select" id="DropBrand">
+                            <select asp-for="ProductTblDTO.BrandId" class="form-select" id="DropBrand" asp-items="Model.DropBrandList">
                                 @* <option value="0" selected>Select Status</option> *@
-                                <option value="Brand1">Brand1</option>
-                                <option value="Brand2">Brand2</option>
+                             
                             </select>
                             <span class="text-danger" asp-validation-for="ProductTblDTO.BrandId"></span>
                         </div>
@@ -121,6 +119,15 @@
                             <span class="text-danger" asp-validation-for="ProductTblDTO.Icon"></span>
                             @*  <input asp-for="RegModel.FileUpload" /> *@
                             @*  <small class="text-muted">Use icon classes from your icon set (Boxicons, FontAwesome, etc.)</small> *@
+                          
+                            
+                            <input type="hidden" asp-for="ProductTblDTO.ProductId" />
+
+                            <!--  @* Show image only when editing *@ -->
+                            @if (Model.ProductTblDTO != null && !string.IsNullOrEmpty(Model.ProductTblDTO.IconPath))
+                            {
+                                <img src="@Model.ProductTblDTO.IconPath" height="100" width="100" class="mt-2 rounded border" />
+                            }
                         </div>
 
                         <!-- Status -->
@@ -136,17 +143,42 @@
 
                         <!-- Submit -->
                         @*  <button class="btn btn-primary d-grid w-100">Add Category</button> *@
-                        <input type="submit" name="BtnSaveProduct" value="Add Product" class="btn btn-primary d-grid w-100" />
+
+                        @if (string.IsNullOrEmpty(Request.Query["EditId"].ToString()))
+                        {
+                          
+                            <input type="submit" name="BtnSaveProduct" asp-page-handler="CreateProduct" value="Add Product" class="btn btn-primary d-grid w-100" />
+
+                        }
+
+                        else
+                        {
+                            <input type="submit" name="BtnSaveProduct" value="Update Product" asp-page-handler="UpdateProduct" class="btn btn-primary d-grid w-100" />
+
+                        }
 
 
                         <p class="text-center mb-0">
-                            <a href="category-list.html" class="text-decoration-none" style="color:#696cff;">
+                            <a asp-area="" asp-page="/Admin/ProductManageAdmin" class="text-decoration-none" style="color:#696cff;">
                                 View All Products
                             </a>
                         </p>
                     </div>
                 </div>
                 <!-- /Add Category Card -->
+               
+                @if (!string.IsNullOrEmpty(Model.Message))
+                {
+                    <div class="alert alert-success">
+                        @Model.Message
+                    </div>
+                }
+                @if (!string.IsNullOrEmpty(Model.Error))
+                {
+                    <div class="alert alert-error">
+                        @Model.Error
+                    </div>
+                }
             </div>
         </div>
     </div>
@@ -158,3 +190,34 @@
     <script src="~/lib/jquery-validation-unobtrusive/jquery.validate.unobtrusive.min.js"></script>
 
 }
+
+@* Start :-  this for fill subcategory acording to category select using api *@
+
+@section JavascriptContentApi
+{
+    <script src="~/AjaxCall/FillDropsAjaxCall.js"></script>
+
+    <script>
+
+        // Note   here is the change event for category dropdown :- if Selection category then according to subcategory fill
+          $("#dropCat").change(() => {
+              var CatId = $("#dropCat").val();
+               //  console.log(CatId);
+              FillSubCategoryByCategory(CatId);
+          });
+
+
+           // Note   here is the change event for Subcategory dropdown :- if Selection Subcategory then according to thirdcategory fill
+          $("#dropSubCategory").change(() => {
+              debugger
+              var SubCatId = $("#dropSubCategory").val();
+               //  console.log(CatId);
+              FillThirdCategoryBySubCategory(SubCatId);
+
+          });
+
+    </script>
+     
+
+}
+

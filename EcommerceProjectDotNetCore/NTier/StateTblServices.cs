@@ -12,7 +12,7 @@ namespace EcommerceProjectDotNetCore.NTier
 
         Task<string> UpdateState(int StateIId, StateTblDTO Model);
 
-        Task<string> DeleteSubCategory(int StateIId);
+        Task<string> DeleteState(int StateId);
         Task<Dictionary<string, object>> GetByStateId(int StateIId);
         Task<Dictionary<string, object>> GetStateList();
     }
@@ -149,7 +149,7 @@ namespace EcommerceProjectDotNetCore.NTier
             try
             {
 
-                var returnResponse = await db.InsertUpdateDelete("select * From StateTbl");
+                var returnResponse = await db.GetData("select * From StateTbl");
 
                 if (returnResponse.ContainsKey("Data"))
                 {
@@ -162,7 +162,7 @@ namespace EcommerceProjectDotNetCore.NTier
                             StateList.Add(new StateTblDTO()
                             {
                                 CountryId = Convert.ToInt32(row["CountryId"]),
-
+                                StateId = Convert.ToInt32(row["StateId"]),
                                 StateName = row["StateName"].ToString(),
                                 StateCode = row["StateCode"].ToString(),
                                 Status = row["Status"].ToString(),
@@ -170,11 +170,12 @@ namespace EcommerceProjectDotNetCore.NTier
 
                             });
 
-                            return new Dictionary<string, object>()
-                            {
-                                {"CateList",StateList }
-                            };
+                          
                         }
+                        return new Dictionary<string, object>()
+                            {
+                                {"StateList",StateList }
+                            };
                     }
 
                 }
@@ -270,14 +271,14 @@ namespace EcommerceProjectDotNetCore.NTier
             }
         }
         // 5.Start Delete State _________________________________
-        public async Task<string> DeleteSubCategory(int StateIId)
+        public async Task<string> DeleteState(int StateId)
         {
             //throw new NotImplementedException();
 
             try
             {
 
-                if (StateIId == 0)
+                if (StateId == 0)
                 {
                     return "StateId is Zero";
                 }
@@ -285,7 +286,7 @@ namespace EcommerceProjectDotNetCore.NTier
 
                 var returnResponse = await db.InsertUpdateDelete("Delete from StateTbl where StateId=@StateId", new SqlParameter[]
                 {
-                    new SqlParameter("@StateId",StateIId)
+                    new SqlParameter("@StateId",StateId)
                 });
 
                 if (returnResponse.ContainsKey("Status"))

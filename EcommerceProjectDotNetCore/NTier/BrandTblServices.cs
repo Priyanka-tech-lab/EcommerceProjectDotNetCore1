@@ -279,7 +279,7 @@ namespace EcommerceProjectDotNetCore.NTier
                 }
                 var returnResponse = await db.InsertUpdateDelete("Update BrandTbl Set Brand=@Brand,Icon=@Icon,Status=@Status Where BrandId=@BrandId", new SqlParameter[] {
                     new SqlParameter("@Brand",Model.Brand),
-                    new SqlParameter("@Icon",Model.Icon),
+                    new SqlParameter("@Icon",Model.IconPath),
                     new SqlParameter("@Status",Model.Status),
                     new SqlParameter("@BrandId",BranddId)
                 });

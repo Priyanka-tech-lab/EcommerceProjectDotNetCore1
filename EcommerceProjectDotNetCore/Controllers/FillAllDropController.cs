@@ -38,6 +38,7 @@ namespace EcommerceProjectDotNetCore.Controllers
         {
             // return "value";
 
+            // Start :-Add SubCategory using Category
             List<SelectListItem> SubCategoryList = new List<SelectListItem>();
 
             var ResponseData = await dbConnector.GetData("select * from SubCategoryTbl where CategoryId=@cid",new SqlParameter[]
@@ -63,6 +64,11 @@ namespace EcommerceProjectDotNetCore.Controllers
                 }
             }
             return SubCategoryList;
+
+            // End :-Add SubCategory using Category
+
+           
+
         }
 
         // POST api/<FillAllDropController>
@@ -82,5 +88,98 @@ namespace EcommerceProjectDotNetCore.Controllers
         public void Delete(int id)
         {
         }
+
+
+        // Start :-  Fill thirdCategory using SubCategory___________________________________________________________
+        [HttpGet("tcatfill/{Sid}")]
+        //[Route("api/getthirdcategory/{subCategoryId}")]
+
+        public async Task<List<SelectListItem>> Getthird(int Sid)
+        {
+
+
+            List<SelectListItem> ThirdCategoryList = new List<SelectListItem>();
+
+            var ResponseDataT = await dbConnector.GetData("select * from ThirdCategoryTbl where SubCategoryId=@tid", new SqlParameter[]
+            {
+                 new SqlParameter("@tid",Sid)
+            });
+
+            if (ResponseDataT.ContainsKey("Data"))
+            {
+                DataTable dt = ResponseDataT["Data"] as DataTable;
+
+                if (dt != null)
+                {
+
+                    foreach (DataRow Row in dt.Rows)
+                    {
+                        ThirdCategoryList.Add(new SelectListItem()
+                        {
+                            Value = Row["ThirdCategoryId"].ToString(),
+                            Text = Row["ThirdCategory"].ToString(),
+                        });
+                    }
+                }
+            }
+            return ThirdCategoryList;
+
+
+        }
+
+        // End :- Fill thirdCategory using SubCategory________________________________________________________________
+
+         [HttpGet("Cityfill/{id}")]
+
+        public async Task<List<SelectListItem>> GetState(int id)
+        {
+            // return "value";
+
+            // Start :-Add SubCategory using Category
+            List<SelectListItem> StateList = new List<SelectListItem>();
+
+            var ResponseData = await dbConnector.GetData("select * from StateTbl where CountryId=@cid", new SqlParameter[]
+            {
+          new SqlParameter("@cid",id)
+            });
+
+            if (ResponseData.ContainsKey("Data"))
+            {
+                DataTable dt = ResponseData["Data"] as DataTable;
+
+                if (dt != null)
+                {
+
+                    foreach (DataRow Row in dt.Rows)
+                    {
+                        StateList.Add(new SelectListItem()
+                        {
+                            Value = Row["StateId"].ToString(),
+                            Text = Row["StateName"].ToString(),
+                        });
+                    }
+                }
+            }
+            return StateList;
+
+            // End :-Add SubCategory using Category
+
+
+
+        }
+
+
+        // Start :- Fill State using country in city form ___________________________________________________________
+
+
+
+
+        // End :- Fill State using country in city form ______________________________________________________________
+
+        //[HttpPut("tcat/{tid}")]
+        //public IActionResult Puttcat(int tid)
+        //{
+        //    return Ok($"put by rout {tid}");
+        //}
     }
 }

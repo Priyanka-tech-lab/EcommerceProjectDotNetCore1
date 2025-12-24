@@ -6,7 +6,7 @@
 
 <!-- Content -->
 <!-- Form -->
-<form id="formAddState" class="mb-3" action="#" method="POST" enctype="multipart/form-data">
+<form id="formAddState" class="mb-3" method="POST" enctype="multipart/form-data">
     <div class="container-xxl">
         <div class="authentication-wrapper authentication-basic container-p-y">
             <div class="authentication-inner">
@@ -49,16 +49,15 @@
 
 
 
-
+                        <input type="hidden" asp-for="StateTblDTO.StateId" />
                         <!-- Country Id -->
                         <div class="mb-3">
                             <label class="form-label">Country Id</label>
-                            <select asp-for="StateTblDTO.CountryId" class="form-select">
+                            <select asp-for="StateTblDTO.CountryId" class="form-select" asp-items="Model.DropCountryList">
                                 @* <option value="0" selected>Select Status</option> *@
-                                <option value="Country1">Country1</option>
-                                <option value="Country2">Country2</option>
+                               
                             </select>
-                            <span class="text-danger" asp-validation-for="StateTblDTO.StateId"></span>
+                           @*  <span class="text-danger" asp-validation-for="StateTblDTO.StateId"></span> *@
                         </div>
 
                         <!-- State Name -->
@@ -90,17 +89,45 @@
 
                         <!-- Submit -->
                         @*  <button class="btn btn-primary d-grid w-100">Add State</button> *@
-                        <input type="submit" name="BtnSaveCat" value="Add State" class="btn btn-primary d-grid w-100" />
+                    
+
+
+                        @if (string.IsNullOrEmpty(Request.Query["EditId"].ToString()))
+                        {
+                            @*  <button class="btn btn-primary d-grid w-100">Add Category</button> *@
+                           
+
+                            <input type="submit" name="BtnSaveCat" asp-page-handler="CreateState" value="Add State" class="btn btn-primary d-grid w-100" />
+                        }
+
+                        else
+                        {
+                          
+                            <input type="submit" name="BtnSaveCat" asp-page-handler="UpdateState" value="Update State" class="btn btn-primary d-grid w-100" />
+
+                        }
 
 
                         <p class="text-center mb-0">
-                            <a href="State-list.html" class="text-decoration-none" style="color:#696cff;">
+                            <a asp-page="/Admin/StateManageAdmin" class="text-decoration-none" style="color:#696cff;">
                                 View All State
                             </a>
                         </p>
                     </div>
                 </div>
                 <!-- /Add State Card -->
+                @if (!string.IsNullOrEmpty(Model.Message))
+                {
+                    <div class="alert alert-success">
+                        @Model.Message
+                    </div>
+                }
+                @if (!string.IsNullOrEmpty(Model.Error))
+                {
+                    <div class="alert alert-error">
+                        @Model.Error
+                    </div>
+                }
             </div>
         </div>
     </div>

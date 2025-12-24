@@ -27,8 +27,8 @@ namespace EcommerceProjectDotNetCore.Model
 
 
         // 5.Start :- ________________________________________________City Code
-        [Required(ErrorMessage = "Please Enter City Code")]
-        [RegularExpression(@"^[A-Z]{2,5}$", ErrorMessage = "Please Enter Valid City Code (2 to 5 uppercase letters)")]
+        [Required(ErrorMessage = "Please Enter City pINcODE")]
+ 
         public string? PinCode { get; set; }
         // 5.End :- City Code
 

@@ -20,6 +20,8 @@
             </a>
         </div>
 
+          <form method="post">
+
         <div class="card-body">
             <div class="table-responsive text-nowrap">
                 <table class="table table-bordered align-middle text-center">
@@ -28,62 +30,48 @@
                             <th>CountryId</th>
                             <th>Country Name</th>
                             <th>Country Code</th>
+                            <th>CountryPhoneCode</th>
+                            <th>Status</th>
+                            <th>Entry Date</th>
                             <th>Edit</th>
                             <th>Delete</th>
                         </tr>
                     </thead>
                     <tbody>
-                        <tr>
-                            <td>1</td>
-                            <td><strong>India</strong></td>
-                            <td>IN</td>
-                            <td>
-                                <button class="btn btn-sm btn-primary">
-                                    <i class="bx bx-edit-alt"></i> Edit
-                                </button>
-                            </td>
-                            <td>
-                                <button class="btn btn-sm btn-danger">
-                                    <i class="bx bx-trash"></i> Delete
-                                </button>
-                            </td>
-                        </tr>
+                       
 
-                        <tr>
-                            <td>2</td>
-                            <td><strong>United States</strong></td>
-                            <td>US</td>
-                            <td>
-                                <button class="btn btn-sm btn-primary">
-                                    <i class="bx bx-edit-alt"></i> Edit
-                                </button>
-                            </td>
-                            <td>
-                                <button class="btn btn-sm btn-danger">
-                                    <i class="bx bx-trash"></i> Delete
-                                </button>
-                            </td>
-                        </tr>
+                         @if (Model.CountryList != null)
+                            {
+                                @foreach (var country in Model.CountryList)
+                                {
+                                    <tr>
+                                        <td>@country.CountryId</td>
+                                        <td><strong>@country.CountryName</strong></td>
+                                        <td>@country.CountryCode</td>
+                                        <td>@country.CountryPhoneCode</td>
+                                        <td><strong>@country.Status</strong></td>
+                                        <td>@country.EntryDate</td>
 
-                        <tr>
-                            <td>3</td>
-                            <td><strong>Australia</strong></td>
-                            <td>AU</td>
-                            <td>
-                                <button class="btn btn-sm btn-primary">
-                                    <i class="bx bx-edit-alt"></i> Edit
-                                </button>
-                            </td>
-                            <td>
-                                <button class="btn btn-sm btn-danger">
-                                    <i class="bx bx-trash"></i> Delete
-                                </button>
-                            </td>
-                        </tr>
+                                        <td>
+                                            <a asp-page="CountryFormAdmin" asp-route-EditId="@country.CountryId" class="btn btn-info">Edit</a>
+                                        </td>
+                                        <td>
+                                            <input class="btn btn-sm btn-danger" onclick="return confirm('Are You Sure Want to Delete Data?')" type="submit" asp-page-handler="Delete" asp-route-DeleteId="@country.CountryId" value="Delete" />
+                                        </td>
+                                    </tr>
+                                }
+
+                            }
+                          
+
+
+
                     </tbody>
                 </table>
             </div>
         </div>
+
+        </form>
     </div>
     <!--/ Country Table -->
 </div>

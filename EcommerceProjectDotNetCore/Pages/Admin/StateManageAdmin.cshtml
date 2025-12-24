@@ -4,6 +4,7 @@
     Layout = "_Admin";
 }
 
+<form method="post">
 <!-- Content -->
 <div class="container-xxl flex-grow-1 container-p-y">
     <h4 class="fw-bold py-3 mb-4">
@@ -29,61 +30,40 @@
                             <th>CountryId</th>
                             <th>StateName</th>
                             <th>StateCode</th>
+                            <th>EntryDate</th>
                             <th>Edit</th>
                             <th>Delete</th>
                         </tr>
                     </thead>
                     <tbody>
-                        <tr>
-                            <td>1</td>
-                            <td>101</td>
-                            <td><strong>Gujarat</strong></td>
-                            <td>GJ</td>
-                            <td>
-                                <button class="btn btn-sm btn-primary">
-                                    <i class="bx bx-edit-alt"></i> Edit
-                                </button>
-                            </td>
-                            <td>
-                                <button class="btn btn-sm btn-danger">
-                                    <i class="bx bx-trash"></i> Delete
-                                </button>
-                            </td>
-                        </tr>
+                            
+                          @if (Model.StateList != null)
+                        {
+                            @foreach (var State in Model.StateList)
+                            {
+                                <tr>
+                                    <td>@State.StateId</td>
+                                    <td>@State.CountryId</td>
+                                    <td><strong>@State.StateName</strong></td>
 
-                        <tr>
-                            <td>2</td>
-                            <td>101</td>
-                            <td><strong>Maharashtra</strong></td>
-                            <td>MH</td>
-                            <td>
-                                <button class="btn btn-sm btn-primary">
-                                    <i class="bx bx-edit-alt"></i> Edit
-                                </button>
-                            </td>
-                            <td>
-                                <button class="btn btn-sm btn-danger">
-                                    <i class="bx bx-trash"></i> Delete
-                                </button>
-                            </td>
-                        </tr>
+                                    <td><strong>@State.StateCode</strong></td>
+                                    <td><strong>@State.EntryDate</strong></td>
+                                   
+                                    <td>
+                                        <a asp-page="StateFormAdmin" asp-route-EditId="@State.StateId" class="btn btn-info">Edit</a>
+                                    </td>
+                                    <td>
+                                  
+                                        <input class="btn btn-sm btn-danger" onclick="return confirm('Are You Sure Want to Delete Data?')" type="submit" asp-page-handler="Delete" asp-route-DeleteId="@State.StateId" value="Delete" />
 
-                        <tr>
-                            <td>3</td>
-                            <td>102</td>
-                            <td><strong>Rajasthan</strong></td>
-                            <td>RJ</td>
-                            <td>
-                                <button class="btn btn-sm btn-primary">
-                                    <i class="bx bx-edit-alt"></i> Edit
-                                </button>
-                            </td>
-                            <td>
-                                <button class="btn btn-sm btn-danger">
-                                    <i class="bx bx-trash"></i> Delete
-                                </button>
-                            </td>
-                        </tr>
+                                    </td>
+                                </tr>
+                            }
+
+                        }
+
+                       
+
                     </tbody>
                 </table>
             </div>
@@ -91,4 +71,6 @@
     </div>
     <!--/ State Table -->
 </div>
+
+</form>
 <!-- / Content -->

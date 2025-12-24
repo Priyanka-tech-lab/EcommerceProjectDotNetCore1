@@ -40,7 +40,7 @@ namespace EcommerceProjectDotNetCore.Model
            // 5. Start Entry date
 
 
-             public string CountryPhoneCode { get; set; }
+             public int CountryPhoneCode { get; set; }
  
 
     }

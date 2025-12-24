@@ -19,7 +19,7 @@
                 Add Product
             </a>
         </div>
-
+          <form method="post">
         <div class="card-body">
             <div class="table-responsive text-nowrap">
                 <table class="table table-bordered align-middle text-center">
@@ -31,85 +31,56 @@
                             <th>ThirdCategory</th>
                             <th>Product</th>
                             <th>Price</th>
-                            <th>Description</th>
+                           @*  <th>Description</th> *@
                             <th>Icon</th>
+                            <th>EntryDate</th>
                             <th>Edit</th>
                             <th>Delete</th>
                         </tr>
                     </thead>
                     <tbody>
-                        <tr>
-                            <td>1</td>
-                            <td>5</td>
-                            <td>2</td>
-                            <td><strong>Rock Trekking</strong></td>
-                            <td>Trekking Shoes</td>
-                            <td>₹2,999</td>
-                            <td>Durable mountain trekking shoes for tough trails.</td>
-                            <td>
-                                <img src="../assets/img/icons/trekking.png" alt="Product Icon" width="40" height="40" class="rounded" />
-                            </td>
-                            <td>
-                                <button class="btn btn-sm btn-primary">
-                                    <i class="bx bx-edit-alt"></i> Edit
-                                </button>
-                            </td>
-                            <td>
-                                <button class="btn btn-sm btn-danger">
-                                    <i class="bx bx-trash"></i> Delete
-                                </button>
-                            </td>
-                        </tr>
+                     
+                        @if (Model.ProductList != null)
+                        {
+                            @foreach(var product in Model.ProductList)
+                            {
+                                <tr>
+                                    <td>@product.ProductId</td>
+                                    <td>@product.CategoryId</td>
+                                    <td>@product.SubCategoryId</td>
+                                    <td><strong>@product.ThirdCategoryId</strong></td>
+                                    <td>@product.Name</td>
+                                    <td>@product.Price</td>
+                                  @*   <td>High-beam flashlight kit for night jungle explorations.</td> *@
+                                    <td>
+                                        <img src="@product.IconPath" alt="Product Icon" width="70" height="70" class="rounded" />
+                                    </td>
+                                    <td>@product.EntryDate</td>
+                                    <td>
+                                        @*  <button class="btn btn-sm btn-primary">
+                                            <i class="bx bx-edit-alt"></i> Edit
+                                        </button> *@
 
-                        <tr>
-                            <td>2</td>
-                            <td>7</td>
-                            <td>4</td>
-                            <td><strong>Deep Sea Diving</strong></td>
-                            <td>Diving Suit</td>
-                            <td>₹4,500</td>
-                            <td>Professional diving suit suitable for deep-sea adventures.</td>
-                            <td>
-                                <img src="../assets/img/icons/sea.png" alt="Product Icon" width="40" height="40" class="rounded" />
-                            </td>
-                            <td>
-                                <button class="btn btn-sm btn-primary">
-                                    <i class="bx bx-edit-alt"></i> Edit
-                                </button>
-                            </td>
-                            <td>
-                                <button class="btn btn-sm btn-danger">
-                                    <i class="bx bx-trash"></i> Delete
-                                </button>
-                            </td>
-                        </tr>
+                                        <a asp-page="ProductFormAdmin" asp-route-EditId="@product.ProductId" class="btn btn-info">Edit</a>
+                                    </td>
+                                    <td>
+                                        @*    <button class="btn btn-sm btn-danger">
+                                            <i class="bx bx-trash"></i> Delete
+                                        </button> *@
 
-                        <tr>
-                            <td>3</td>
-                            <td>9</td>
-                            <td>5</td>
-                            <td><strong>Night Jungle Walk</strong></td>
-                            <td>Flashlight Kit</td>
-                            <td>₹1,200</td>
-                            <td>High-beam flashlight kit for night jungle explorations.</td>
-                            <td>
-                                <img src="../assets/img/icons/jungle.png" alt="Product Icon" width="40" height="40" class="rounded" />
-                            </td>
-                            <td>
-                                <button class="btn btn-sm btn-primary">
-                                    <i class="bx bx-edit-alt"></i> Edit
-                                </button>
-                            </td>
-                            <td>
-                                <button class="btn btn-sm btn-danger">
-                                    <i class="bx bx-trash"></i> Delete
-                                </button>
-                            </td>
-                        </tr>
+                                        <input class="btn btn-sm btn-danger" onclick="return confirm('Are You Sure Want to Delete Data?')" type="submit" asp-page-handler="Delete" asp-route-DeleteId="@product.ProductId" value="Delete" />
+                                    </td>
+                                </tr>
+
+                            }
+                        }
+                      
+
                     </tbody>
                 </table>
             </div>
         </div>
+        </form>
     </div>
     <!--/ Product Table -->
 </div>

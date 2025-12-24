@@ -5,7 +5,7 @@
 }
 
 <!-- Content -->
-<form id="formAddCity" class="mb-3" action="#" method="POST" enctype="multipart/form-data">
+<form id="formAddCity" class="mb-3" method="POST" enctype="multipart/form-data">
     <div class="container-xxl">
         <div class="authentication-wrapper authentication-basic container-p-y">
             <div class="authentication-inner">
@@ -36,10 +36,10 @@
                         <!-- Country Id -->
                         <div class="mb-3">
                             <label class="form-label">Select Country</label>
-                            <select asp-for="CityTblDTO.CountryId" class="form-select">
+                            <select id="dropCountry" asp-for="CityTblDTO.CountryId" class="form-select" asp-items="Model.DropCountryList">
                                 <option value="0" selected disabled>Select Country</option>
-                                <option value="1">India</option>
-                                <option value="2">USA</option>
+                               @*  <option value="1">India</option>
+                                <option value="2">USA</option> *@
                             </select>
                             <span class="text-danger" asp-validation-for="CityTblDTO.CountryId"></span>
                         </div>
@@ -47,13 +47,21 @@
                         <!-- State Id -->
                         <div class="mb-3">
                             <label class="form-label">Select State</label>
-                            <select asp-for="CityTblDTO.StateId" class="form-select">
+                            <select id="dropState" asp-for="CityTblDTO.StateId" class="form-select">
                                 <option value="0" selected disabled>Select State</option>
-                                <option value="1">Gujarat</option>
-                                <option value="2">Maharashtra</option>
+                               @*  <option value="1">Gujarat</option>
+                                <option value="2">Maharashtra</option> *@
                             </select>
                             <span class="text-danger" asp-validation-for="CityTblDTO.StateId"></span>
                         </div>
+
+
+                        
+
+                        @*  Here Use Hidden Field For SubCategoryId to retain value during edit *@
+                        <input type="hidden" id="hdnStateId"
+                               value="@Model.CityTblDTO?.StateId" />
+                        @*  Here Use Hidden Field For SubCategoryId to retain value during edit *@
 
                         <!-- City Name -->
                         <div class="mb-3">
@@ -81,7 +89,7 @@
                         </div>
 
                         <!-- Submit -->
-                        <input type="submit" name="BtnSaveCity" value="Add City" class="btn btn-primary d-grid w-100" />
+                        <input type="submit" name="BtnSaveCity" asp-page-handler="CreateCity" value="Add City" class="btn btn-primary d-grid w-100" />
 
                         <p class="text-center mb-0 mt-3">
                             <a href="city-list.html" class="text-decoration-none" style="color:#696cff;">
@@ -91,6 +99,19 @@
                     </div>
                 </div>
                 <!-- /Add City Card -->
+                <!-- /Add Category Card -->
+                @if (!string.IsNullOrEmpty(Model.Message))
+                {
+                    <div class="alert alert-success">
+                        @Model.Message
+                    </div>
+                }
+                @if (!string.IsNullOrEmpty(Model.Error))
+                {
+                    <div class="alert alert-error">
+                        @Model.Error
+                    </div>
+                }
             </div>
         </div>
     </div>
@@ -101,4 +122,28 @@
     <script src="~/lib/jquery-validation/dist/jquery.validate.min.js"></script>
     <script src="~/lib/jquery-validation-unobtrusive/jquery.validate.unobtrusive.min.js"></script>
 
+}
+
+ @section JavascriptContentApi
+{
+    <script src="~/AjaxCall/FillDropsAjaxCall.js"></script>
+
+    <script>
+
+        // Note :- then edit automaticall FillSubCategoryByCategory 
+        // $(document).ready(function () {
+        //     var catId = $("#dropCat").val();
+        //     if (catId) {
+        //         FillSubCategoryByCategory(catId); // edit time auto call
+        //     }
+        // });
+
+
+      // Note   here is the change event for category dropdown :- if Selection category then according to subcategory fill
+          $("#dropCountry").change(() => {
+                  var CountryId = $("#dropCountry").val();
+             //  console.log(CatId);
+                    FillStateByCountry(CountryId);
+        });
+    </script>
 }

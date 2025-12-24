@@ -1,6 +1,7 @@
 ﻿
 using EcommerceProjectDotNetCore.DAL;
 using EcommerceProjectDotNetCore.Model;
+using Microsoft.AspNetCore.Hosting;
 using Microsoft.Data.SqlClient;
 using System.Data;
 
@@ -21,11 +22,12 @@ namespace EcommerceProjectDotNetCore.NTier
     public class ProductTblServices : IProductTblServices
     {
         private readonly DbConnector db;
+        private readonly IWebHostEnvironment webHostEnvironment;
 
-        public ProductTblServices(DbConnector db)
+        public ProductTblServices(DbConnector db, IWebHostEnvironment webHostEnvironment)
         {
             this.db = db;
-
+            this.webHostEnvironment = webHostEnvironment;
         }
 
 
@@ -45,7 +47,7 @@ namespace EcommerceProjectDotNetCore.NTier
                 // for if subcategory already exist
                 var Data = await db.GetData("Select * from ProductTbl Where Name = @ProdName", new SqlParameter[]
                 {
-                    new SqlParameter("@ProduName",Model.Name)
+                    new SqlParameter("@ProdName",Model.Name)
                 });
 
                 if (Data.ContainsKey("Data"))
@@ -66,7 +68,28 @@ namespace EcommerceProjectDotNetCore.NTier
                 }
 
                 // for if category already exist
-                var returnResponse = await db.InsertUpdateDelete("Insert into ProductTbl values(@Name,@Price,@CategoryId,@SubCategoryId,@ThirdCategory,@BrandId,@Photo,@Description,@Status,GETDATE())", new SqlParameter[] {
+
+                if (Model.Icon != null)
+                {
+
+                    if (Model.Icon.Length > 0)
+                    {
+                        string ImageName = System.DateTime.Now.ToString("ddMMyyymmhhfffff");
+                        string Extension = Path.GetExtension(Model.Icon.FileName);
+                        string NewName = ImageName + Extension;
+
+                        FileStream fs = new FileStream(Path.Combine(webHostEnvironment.WebRootPath, "img", NewName), FileMode.Create);
+                        Model.Icon.CopyTo(fs);
+                        fs.Close();
+                        fs.Dispose();
+
+                        Model.IconPath = "/img/" + NewName;
+
+
+                    }
+
+                }
+                var returnResponse = await db.InsertUpdateDelete("Insert into ProductTbl values(@Name,@Price,@CategoryId,@SubCategoryId,@ThirdCategoryId,@BrandId,@Photo,@Description,@Status,GETDATE())", new SqlParameter[] {
 
 
                  new SqlParameter("@Name",Model.Name),
@@ -75,7 +98,7 @@ namespace EcommerceProjectDotNetCore.NTier
                  new SqlParameter("@SubCategoryId",Model.SubCategoryId),
                  new SqlParameter("@ThirdCategoryId",Model.ThirdCategoryId),
                  new SqlParameter("@BrandId",Model.BrandId),
-                 new SqlParameter("@Photo",Model.Icon),
+                 new SqlParameter("@Photo",Model.IconPath),
                  new SqlParameter("@Description",Model.Description),
                  new SqlParameter("@Status",Model.Status),
       });
@@ -121,7 +144,7 @@ namespace EcommerceProjectDotNetCore.NTier
                             ProduTblDTO.CategoryId = editDt.Rows[0]["CategoryId"].ToString();
                             ProduTblDTO.SubCategoryId = Convert.ToInt32(editDt.Rows[0]["SubCategoryId"]);
                             ProduTblDTO.ThirdCategoryId = editDt.Rows[0]["ThirdCategoryId"].ToString();
-                            ProduTblDTO.IconPath = editDt.Rows[0]["Icon"].ToString();
+                            ProduTblDTO.IconPath = editDt.Rows[0]["Photo"].ToString();
                             ProduTblDTO.Description = editDt.Rows[0]["Description"].ToString();
                             ProduTblDTO.Status = editDt.Rows[0]["Status"].ToString();
                             ProduTblDTO.ProductId = Convert.ToInt32(editDt.Rows[0]["ProductId"].ToString());
@@ -161,7 +184,7 @@ namespace EcommerceProjectDotNetCore.NTier
             try
             {
 
-                var returnResponse = await db.InsertUpdateDelete("select * From ProductTbl");
+                var returnResponse = await db.GetData("select * From ProductTbl");
 
                 if (returnResponse.ContainsKey("Data"))
                 {
@@ -173,24 +196,27 @@ namespace EcommerceProjectDotNetCore.NTier
                         {
                             ProdList.Add(new ProductTblDTO()
                             {
+                                ProductId = Convert.ToInt32(row["ProductId"]),
+                            
                                 Name = row["Name"].ToString(),
                                 Price = Convert.ToInt32(row["Price"]),
                                 CategoryId = row["CategoryId"].ToString(),
                                 SubCategoryId = Convert.ToInt32(row["SubCategoryId"]),
                                 ThirdCategoryId = row["ThirdCategoryId"].ToString(),
                                 BrandId = Convert.ToInt32(row["BrandId"]),
-                                IconPath = row["Icon"].ToString(),
+                                IconPath = row["Photo"].ToString(),
                                 Description = row["Description"].ToString(),
                                 Status = row["Status"].ToString(),
                                 EntryDate = Convert.ToDateTime(row["EntryDate"])
 
                             });
 
-                            return new Dictionary<string, object>()
-                            {
-                                {"ProdList",ProdList }
-                            };
+                          
                         }
+                        return new Dictionary<string, object>()
+                            {
+                                {"ProductList",ProdList }
+                            };
                     }
 
                 }
@@ -256,16 +282,28 @@ namespace EcommerceProjectDotNetCore.NTier
                 {
                     return Data["Error"].ToString();
                 }
+                // Upload new image only if selected
+                if (Model.Icon != null)
+                {
+                    string ImgName = DateTime.Now.ToString("ddMMyyyyhhmmssfff");
+                    string Ext = Path.GetExtension(Model.Icon.FileName);
+                    string NewName = ImgName + Ext;
 
-                var returnResponse = await db.InsertUpdateDelete("Update ProductTbl Set Name=@Name,Price=Price,CategoryId=@CategoryId,SubCategoryId=@SubCategoryId,ThirdCategoryId=@ThirdCategoryId,BrandId=@BrandId,Photo=@Icon,Description=@Description,Status=@Status Where ThirdCategoryId=@ThirdCateId", new SqlParameter[] {
+                    FileStream fs = new FileStream(Path.Combine(webHostEnvironment.WebRootPath, "img", NewName), FileMode.Create);
+                    Model.Icon.CopyTo(fs);
+                    fs.Close();
+                    Model.IconPath = "/img/" + NewName;
+                }
 
-                    new SqlParameter("@NAme",Model.Name),
+                var returnResponse = await db.InsertUpdateDelete("Update ProductTbl Set Name=@Name,Price=Price,CategoryId=@CategoryId,SubCategoryId=@SubCategoryId,ThirdCategoryId=@ThirdCategoryId,BrandId=@BrandId,Photo=@Photo,Description=@Description,Status=@Status Where ProductId=@ProductId", new SqlParameter[] {
+
+                    new SqlParameter("@Name",Model.Name),
                     new SqlParameter("@Price",Model.Price),
                     new SqlParameter("@CategoryId",Model.CategoryId),
                     new SqlParameter("@SubCategoryId",Model.SubCategoryId),
                      new SqlParameter("@ThirdCategoryId",Model.ThirdCategoryId),
                      new SqlParameter("@BrandId",Model.BrandId),
-                    new SqlParameter("@Photo",Model.Icon),
+                    new SqlParameter("@Photo",Model.IconPath),
                      new SqlParameter("@Description",Model.Description),
                     new SqlParameter("@Status",Model.Status),
                     new SqlParameter("@ProductId",ProdId)
