@@ -129,7 +129,11 @@ namespace EcommerceProjectDotNetCore.Controllers
 
         // End :- Fill thirdCategory using SubCategory________________________________________________________________
 
-         [HttpGet("Cityfill/{id}")]
+
+
+
+        // Start :- Fill State using country in city form ___________________________________________________________
+        [HttpGet("Cityfill/{id}")]
 
         public async Task<List<SelectListItem>> GetState(int id)
         {
@@ -169,12 +173,61 @@ namespace EcommerceProjectDotNetCore.Controllers
         }
 
 
-        // Start :- Fill State using country in city form ___________________________________________________________
 
 
 
 
         // End :- Fill State using country in city form ______________________________________________________________
+
+
+
+        //---------------------------------------------------------------------------------------------
+
+
+
+        // Start :-  Fill CITY using sTATE
+        [HttpGet("areafill/{id}")]
+
+        //[Route("api/getthirdcategory/{subCategoryId}")]
+
+        public async Task<List<SelectListItem>> GetCity(int id)
+        {
+
+
+            List<SelectListItem> CityList = new List<SelectListItem>();
+
+            var ResponseDataT = await dbConnector.GetData("select * from CityTbl where StateId=@sid", new SqlParameter[]
+            {
+                 new SqlParameter("@sid",id)
+            });
+
+            if (ResponseDataT.ContainsKey("Data"))
+            {
+                DataTable dt = ResponseDataT["Data"] as DataTable;
+
+                if (dt != null)
+                {
+
+                    foreach (DataRow Row in dt.Rows)
+                    {
+                        CityList.Add(new SelectListItem()
+                        {
+                            Value = Row["CityId"].ToString(),
+                            Text = Row["CityName"].ToString(),
+                        });
+                    }
+                }
+            }
+            return CityList;
+
+
+        }
+
+        // End :- Fill CITY using sTATE ________________________________________________________________
+
+        //---------------------------------------------------------------------------------------------
+
+
 
         //[HttpPut("tcat/{tid}")]
         //public IActionResult Puttcat(int tid)

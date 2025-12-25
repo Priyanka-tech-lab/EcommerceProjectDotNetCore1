@@ -25,6 +25,7 @@ builder.Services.AddScoped<ProductTblServices>();
 builder.Services.AddScoped<CountryTblServices>();
 builder.Services.AddScoped<StateTblServices>();
 builder.Services.AddScoped<CityTblServices>();
+builder.Services.AddScoped<AreaTblServices>();
 builder.Services.AddControllers();
 
 builder.Services.AddScoped<ICategoryTblServices, CategoryTblServices>();
@@ -35,6 +36,7 @@ builder.Services.AddScoped<IProductTblServices, ProductTblServices>();
 builder.Services.AddScoped<ICountryTblServices, CountryTblServices>();
 builder.Services.AddScoped<IStateTblServices, StateTblServices>();
 builder.Services.AddScoped<ICityTblServices, CityTblServices>();
+builder.Services.AddScoped<IAreaTblServices, AreaTblServices>();
 
 
 

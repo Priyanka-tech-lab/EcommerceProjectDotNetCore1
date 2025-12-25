@@ -4,6 +4,7 @@
     Layout = "_Admin";
 }
 
+<form method="post">
 <!-- Content -->
 <div class="container-xxl flex-grow-1 container-p-y">
     <h4 class="fw-bold py-3 mb-4">
@@ -29,65 +30,42 @@
                             <th>CountryId</th>
                             <th>StateId</th>
                             <th>CityName</th>
-                            <th>CityCode</th>
+                            <th>PinCode</th>
+                            <th>EntryDate</th>
                             <th>Edit</th>
                             <th>Delete</th>
                         </tr>
                     </thead>
                     <tbody>
-                        <tr>
-                            <td>1</td>
-                            <td>101</td>
-                            <td>1</td>
-                            <td><strong>Ahmedabad</strong></td>
-                            <td>AMD</td>
-                            <td>
-                                <button class="btn btn-sm btn-primary">
-                                    <i class="bx bx-edit-alt"></i> Edit
-                                </button>
-                            </td>
-                            <td>
-                                <button class="btn btn-sm btn-danger">
-                                    <i class="bx bx-trash"></i> Delete
-                                </button>
-                            </td>
-                        </tr>
+                      
+                       
 
-                        <tr>
-                            <td>2</td>
-                            <td>101</td>
-                            <td>2</td>
-                            <td><strong>Mumbai</strong></td>
-                            <td>BOM</td>
-                            <td>
-                                <button class="btn btn-sm btn-primary">
-                                    <i class="bx bx-edit-alt"></i> Edit
-                                </button>
-                            </td>
-                            <td>
-                                <button class="btn btn-sm btn-danger">
-                                    <i class="bx bx-trash"></i> Delete
-                                </button>
-                            </td>
-                        </tr>
+                        @if (Model.CityList != null)
+                        {
+                            @foreach (var City in Model.CityList)
+                            {
+                                <tr>
+                                    <td>@City.CityId</td>
+                                    <td>@City.CountryId</td>
+                                    <td>@City.StateId</td>
+                                    <td>@City.CityName</td>
+                                    <td>@City.PinCode</td>
+                                    <td>@City.Status</td>
+                                    <td>@City.EntryDate</td>
+                                    <td>
+                                        <a asp-page="CityFormAdmin" asp-route-EditId="@City.CityId" class="btn btn-info">Edit</a>
 
-                        <tr>
-                            <td>3</td>
-                            <td>102</td>
-                            <td>3</td>
-                            <td><strong>Jaipur</strong></td>
-                            <td>JPR</td>
-                            <td>
-                                <button class="btn btn-sm btn-primary">
-                                    <i class="bx bx-edit-alt"></i> Edit
-                                </button>
-                            </td>
-                            <td>
-                                <button class="btn btn-sm btn-danger">
-                                    <i class="bx bx-trash"></i> Delete
-                                </button>
-                            </td>
-                        </tr>
+                                    </td>
+                                    <td>
+                                        <input class="btn btn-sm btn-danger" onclick="return confirm('Are You Sure Want to Delete Data?')" type="submit" asp-page-handler="Delete" asp-route-DeleteId="@City.CityId" value="Delete" />
+
+                                    </td>
+                                </tr>
+                            }
+                        }
+
+
+
                     </tbody>
                 </table>
             </div>
@@ -95,4 +73,5 @@
     </div>
     <!--/ City Table -->
 </div>
+</form>
 <!-- / Content -->

@@ -5,7 +5,7 @@
 }
 
 <!-- Content -->
-<form id="formAddArea" class="mb-3" action="#" method="POST" enctype="multipart/form-data">
+<form id="formAddArea" class="mb-3" method="POST" enctype="multipart/form-data">
     <div class="container-xxl">
         <div class="authentication-wrapper authentication-basic container-p-y">
             <div class="authentication-inner">
@@ -36,10 +36,10 @@
                         <!-- Country -->
                         <div class="mb-3">
                             <label class="form-label">Select Country</label>
-                            <select asp-for="AreaTblDTO.CountryId" class="form-select">
+                            <select id="dropCountry" asp-for="AreaTblDTO.CountryId" class="form-select" asp-items="Model.DropCountryList">
                                 <option value="0" selected disabled>Select Country</option>
-                                <option value="1">India</option>
-                                <option value="2">USA</option>
+@*                                 <option value="1">India</option>
+                                <option value="2">USA</option> *@
                             </select>
                             <span class="text-danger" asp-validation-for="AreaTblDTO.CountryId"></span>
                         </div>
@@ -47,10 +47,10 @@
                         <!-- State -->
                         <div class="mb-3">
                             <label class="form-label">Select State</label>
-                            <select asp-for="AreaTblDTO.StateId" class="form-select">
+                            <select id="dropState" asp-for="AreaTblDTO.StateId" class="form-select">
                                 <option value="0" selected disabled>Select State</option>
-                                <option value="1">Gujarat</option>
-                                <option value="2">Maharashtra</option>
+                               @*  <option value="1">Gujarat</option>
+                                <option value="2">Maharashtra</option> *@
                             </select>
                             <span class="text-danger" asp-validation-for="AreaTblDTO.StateId"></span>
                         </div>
@@ -58,10 +58,10 @@
                         <!-- City -->
                         <div class="mb-3">
                             <label class="form-label">Select City</label>
-                            <select asp-for="AreaTblDTO.CityId" class="form-select">
+                            <select id="dropCity" asp-for="AreaTblDTO.CityId" class="form-select">
                                 <option value="0" selected disabled>Select City</option>
-                                <option value="1">Ahmedabad</option>
-                                <option value="2">Mumbai</option>
+                               @*  <option value="1">Ahmedabad</option>
+                                <option value="2">Mumbai</option> *@
                             </select>
                             <span class="text-danger" asp-validation-for="AreaTblDTO.CityId"></span>
                         </div>
@@ -73,12 +73,12 @@
                             <span class="text-danger" asp-validation-for="AreaTblDTO.AreaName"></span>
                         </div>
 
-                        <!-- Pincode -->
+                      @*   <!-- Pincode -->
                         <div class="mb-3">
                             <label class="form-label">Pincode</label>
                             <input type="text" asp-for="AreaTblDTO.Pincode" class="form-control" placeholder="Enter Area Pincode" />
                             <span class="text-danger" asp-validation-for="AreaTblDTO.Pincode"></span>
-                        </div>
+                        </div> *@
 
                         <!-- Status -->
                         <div class="mb-3">
@@ -92,16 +92,42 @@
                         </div>
 
                         <!-- Submit -->
-                        <input type="submit" name="BtnSaveArea" value="Add Area" class="btn btn-primary d-grid w-100" />
+                       @*  <input type="submit" name="BtnSaveArea" value="Add Area" class="btn btn-primary d-grid w-100" /> *@
+
+                        @if (string.IsNullOrEmpty(Request.Query["EditId"].ToString()))
+                        {
+
+                            <input type="submit" name="BtnSaveArea" asp-page-handler="CreateArea" value="Add Area" class="btn btn-primary d-grid w-100" />
+
+                        }
+
+                        else
+                        {
+                            <input type="submit" name="BtnSaveArea" value="Update Area" asp-page-handler="UpdateArea" class="btn btn-primary d-grid w-100" />
+
+                        }
+
 
                         <p class="text-center mb-0 mt-3">
-                            <a href="area-list.html" class="text-decoration-none" style="color:#696cff;">
+                            <a asp-area="" asp-page="/Admin/AreaManageAdmin" class="text-decoration-none" style="color:#696cff;">
                                 View All Areas
                             </a>
                         </p>
                     </div>
                 </div>
                 <!-- /Add Area Card -->
+                @if (!string.IsNullOrEmpty(Model.Message))
+                {
+                    <div class="alert alert-success">
+                        @Model.Message
+                    </div>
+                }
+                @if (!string.IsNullOrEmpty(Model.Error))
+                {
+                    <div class="alert alert-error">
+                        @Model.Error
+                    </div>
+                }
             </div>
         </div>
     </div>
@@ -111,5 +137,46 @@
 {
     <script src="~/lib/jquery-validation/dist/jquery.validate.min.js"></script>
     <script src="~/lib/jquery-validation-unobtrusive/jquery.validate.unobtrusive.min.js"></script>
+
+}
+
+@section JavascriptContentApi
+{
+    <script src="~/AjaxCall/FillDropsAjaxCall.js"></script>
+
+    <script>
+
+        // for state according to country
+          // Note :- then edit automaticall FillSubCategoryByCategory
+           // $(document).ready(function () {
+           //         var CountryId = $("#dropCountry").val();
+           //         if (CountryId) {
+           //               FillStateByCountry(CountryId); // edit time auto call
+           //     }
+           // });
+
+
+        // Note   here is the change event for category dropdown :- if Selection category then according to subcategory fill
+            $("#dropCountry").change(() => {
+                    var CountryId = $("#dropCountry").val();
+               //  console.log(CatId);
+                      FillStateByCountry(CountryId);
+          });
+           // for state according to country
+
+
+
+
+             // Note   here is the change event for Subcategory dropdown :- if Selection Subcategory then according to thirdcategory fill
+            $("#dropState").change(() => {
+           debugger
+           var StateId = $("#dropState").val();
+        //  console.log(CatId);
+         FillCityByState(StateId);
+
+ });
+
+    </script>
+
 
 }

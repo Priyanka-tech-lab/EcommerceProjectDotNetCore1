@@ -4,6 +4,8 @@
     Layout = "_Admin";
 }
 
+
+<form method="post">
 <!-- Content -->
 <div class="container-xxl flex-grow-1 container-p-y">
     <h4 class="fw-bold py-3 mb-4">
@@ -30,68 +32,46 @@
                             <th>StateId</th>
                             <th>CityId</th>
                             <th>AreaName</th>
-                            <th>Pincode</th>
+                            <th>Status</th>
+                            <th>EntryDate</th>
                             <th>Edit</th>
                             <th>Delete</th>
                         </tr>
                     </thead>
                     <tbody>
-                        <tr>
-                            <td>1</td>
-                            <td>101</td>
-                            <td>10</td>
-                            <td>1</td>
-                            <td><strong>Navrangpura</strong></td>
-                            <td>380009</td>
-                            <td>
-                                <button class="btn btn-sm btn-primary">
-                                    <i class="bx bx-edit-alt"></i> Edit
-                                </button>
-                            </td>
-                            <td>
-                                <button class="btn btn-sm btn-danger">
-                                    <i class="bx bx-trash"></i> Delete
-                                </button>
-                            </td>
-                        </tr>
+                        
+                      @if (Model.AreaList != null)
+                        {
+                            @foreach (var Area in Model.AreaList)
+                            {
 
-                        <tr>
-                            <td>2</td>
-                            <td>101</td>
-                            <td>10</td>
-                            <td>2</td>
-                            <td><strong>Andheri</strong></td>
-                            <td>400053</td>
-                            <td>
-                                <button class="btn btn-sm btn-primary">
-                                    <i class="bx bx-edit-alt"></i> Edit
-                                </button>
-                            </td>
-                            <td>
-                                <button class="btn btn-sm btn-danger">
-                                    <i class="bx bx-trash"></i> Delete
-                                </button>
-                            </td>
-                        </tr>
+                                <tr>
+                                    <td>@Area.AreaId</td>
+                                    <td>@Area.CountryId</td>
+                                    <td>@Area.StateId</td>
+                                    <td>@Area.CityId</td>
+                                    <td><strong>@Area.AreaName</strong></td>
+                                    <td>@Area.Status</td>
+                                    <td>@Area.EntryDate</td>
+                                    <td>
+                                        <a asp-page="AreaFormAdmin" asp-route-EditId="@Area.AreaId" class="btn btn-info">Edit</a>
 
-                        <tr>
-                            <td>3</td>
-                            <td>102</td>
-                            <td>11</td>
-                            <td>3</td>
-                            <td><strong>Malviya Nagar</strong></td>
-                            <td>302017</td>
-                            <td>
-                                <button class="btn btn-sm btn-primary">
-                                    <i class="bx bx-edit-alt"></i> Edit
-                                </button>
-                            </td>
-                            <td>
-                                <button class="btn btn-sm btn-danger">
-                                    <i class="bx bx-trash"></i> Delete
-                                </button>
-                            </td>
-                        </tr>
+                                    </td>
+                                    <td>
+                                        <input class="btn btn-sm btn-danger" onclick="return confirm('Are You Sure Want to Delete Data?')" type="submit" asp-page-handler="Delete" asp-route-DeleteId="@Area.AreaId" value="Delete" />
+
+                                    </td>
+                                </tr>
+
+
+
+
+                            }
+
+                        }
+
+                    
+
                     </tbody>
                 </table>
             </div>
@@ -99,4 +79,6 @@
     </div>
     <!--/ Area Table -->
 </div>
+
+</form>
 <!-- / Content -->

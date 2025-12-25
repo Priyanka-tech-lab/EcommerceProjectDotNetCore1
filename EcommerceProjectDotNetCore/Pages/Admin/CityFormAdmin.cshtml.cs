@@ -4,6 +4,7 @@ using EcommerceProjectDotNetCore.Model;
 using EcommerceProjectDotNetCore.Model;
 using EcommerceProjectDotNetCore.NTier;
 using EcommerceProjectDotNetCore.NTier;
+using Microsoft.AspNetCore.Components.Forms;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using Microsoft.AspNetCore.Mvc.Rendering;
@@ -16,13 +17,13 @@ namespace EcommerceProjectDotNetCore.Pages.Admin
 
         private readonly ICountryTblServices db;
         private readonly DbConnector dbConnector;
-        private readonly ICityTblServices sdb;
+        private readonly ICityTblServices cdb;
 
-        public CityFormAdminModel(ICountryTblServices db,DbConnector dbConnector,ICityTblServices sdb)
+        public CityFormAdminModel(ICountryTblServices db,DbConnector dbConnector,ICityTblServices cdb)
         {
             this.db = db;
             this.dbConnector = dbConnector;
-            this.sdb = sdb;
+            this.cdb = cdb;
             
         }
 
@@ -42,7 +43,7 @@ namespace EcommerceProjectDotNetCore.Pages.Admin
         // end :-for country fill in citydrop _______
 
 
-        public async Task<IActionResult> OnGet()
+        public async Task<IActionResult> OnGet(int EditId)
         {
             // 1. Start :- For Category DropDown List __________
             var ResponseData = await dbConnector.GetData("select * from CountryTbl");
@@ -64,9 +65,36 @@ namespace EcommerceProjectDotNetCore.Pages.Admin
                     }
                 }
             }
-            return Page();
+            //return Page();
 
             // 1. End :- For Category DropDown List __________
+
+            //start :-edit
+
+            if (EditId > 0)
+            {
+                var responseData = await cdb.GetByCityId(EditId);
+
+                if (responseData != null)
+                {
+
+                    if (responseData.ContainsKey("Model"))
+                    {
+                        CityTblDTO = (CityTblDTO)responseData["Model"];
+
+                    }
+                    else if (responseData.ContainsKey("Error"))
+                    {
+                        Error = (string)responseData["Error"];
+                    }
+
+
+                }
+
+            }
+
+            return Page();
+            //end :-edit
 
         }
 
@@ -74,7 +102,7 @@ namespace EcommerceProjectDotNetCore.Pages.Admin
         // Start :-Insert Third Category
         public async Task<IActionResult> OnPostCreateCity()
         {
-            var ResponseData = await sdb.AddCity(CityTblDTO);
+            var ResponseData = await cdb.AddCity(CityTblDTO);
             {
                 if (!string.IsNullOrEmpty(ResponseData))
                 {
@@ -86,5 +114,21 @@ namespace EcommerceProjectDotNetCore.Pages.Admin
 
         }
         // End :-Insert Third Category
+
+        public async Task<IActionResult> OnPostUpdateCity()
+        {
+            var responseData = await cdb.UpdateCity(CityTblDTO.CityId, CityTblDTO);
+            {
+                if (!string.IsNullOrEmpty(responseData))
+                {
+                    Message = responseData;
+                }
+                return Page();
+            }
+
+            // End Update Third Category
+        }
+
+
     }
 }

@@ -153,3 +153,34 @@ function FillStateByCountry(CountryId) {
 
 
 // __________________________________________________________ end :- for city
+
+
+// ____________________________________________________________ start :- for Area
+function FillCityByState(StateId) {
+
+    $.ajax({
+        url: '/api/FillAllDrop/areafill/' + StateId,
+        method: 'GET',
+
+        success: function (data) {
+
+            if (data) {
+                $("#dropCity").empty();
+
+                var option = `<option value="">Select City</option>`;
+                $("#dropCity").append(option);
+
+                for (var item of data) {
+                    var option = `<option value='${item.value}'>${item.text}</option>`;
+                    $("#dropCity").append(option);
+                }
+            }
+        },
+        error: function (err) {
+            console.log(err);
+        }
+    });
+}
+
+
+// ___________________________________________________________ end :- for Area

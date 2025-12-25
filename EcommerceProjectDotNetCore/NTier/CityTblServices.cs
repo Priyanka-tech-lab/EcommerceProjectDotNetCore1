@@ -155,7 +155,7 @@ namespace EcommerceProjectDotNetCore.NTier
             try
             {
 
-                var returnResponse = await db.InsertUpdateDelete("select * From CityTbl");
+                var returnResponse = await db.GetData("select * From CityTbl");
 
                 if (returnResponse.ContainsKey("Data"))
                 {
@@ -167,6 +167,7 @@ namespace EcommerceProjectDotNetCore.NTier
                         {
                             CityList.Add(new CityTblDTO()
                             {
+                                CityId = Convert.ToInt32(row["CityId"]),
                                 CountryId = Convert.ToInt32(row["CountryId"]),
                                 StateId = Convert.ToInt32(row["StateId"]),
                                 CityName = row["CityName"].ToString(),
@@ -176,11 +177,12 @@ namespace EcommerceProjectDotNetCore.NTier
 
                             });
 
-                            return new Dictionary<string, object>()
+                        }
+
+                        return new Dictionary<string, object>()
                             {
                                 {"CityList",CityList}
                             };
-                        }
                     }
 
                 }
@@ -247,7 +249,7 @@ namespace EcommerceProjectDotNetCore.NTier
                     return Data["Error"].ToString();
                 }
 
-                var returnResponse = await db.InsertUpdateDelete("Update CityTbl Set CountyId=@CountyId,StateId=@StateId,CityName=@CityName,PinCode=@PinCode,Status=@Status Where CityId=@CityId", new SqlParameter[] {
+                var returnResponse = await db.InsertUpdateDelete("Update CityTbl Set CountryId=@CountryId,StateId=@StateId,CityName=@CityName,PinCode=@PinCode,Status=@Status Where CityId=@CityId", new SqlParameter[] {
                     new SqlParameter("@CountryId",Model.CountryId),
                     new SqlParameter("@StateId",Model.StateId),
                     new SqlParameter("@CityName",Model.CityName),
