@@ -48,14 +48,24 @@ namespace EcommerceProjectDotNetCore.Pages.Admin
 
         public async Task<IActionResult> OnPostCreateBrand()
         {
-            var ResponseData = await db.AddBrand(BrandTblDTO);
+
+            if (BrandTblDTO.Icon == null)
             {
-                if (!string.IsNullOrEmpty(ResponseData))
+                ModelState.AddModelError("BrandTbl.Icon", "Please select an image");
+            }
+            else if(!ModelState.IsValid)
+            {
+                var ResponseData = await db.AddBrand(BrandTblDTO);
                 {
-                    Message = ResponseData;
+                    if (!string.IsNullOrEmpty(ResponseData))
+                    {
+                        Message = ResponseData;
+                    }
+                  
                 }
                 return Page();
             }
+            return Page();
         }
 
         // 1.End :- ________________________________________________ OnPostCreateBrand
@@ -64,6 +74,12 @@ namespace EcommerceProjectDotNetCore.Pages.Admin
 
         public async Task<IActionResult> OnPostUpdateBrand()
         {
+            if (!ModelState.IsValid)
+            {
+                return Page();
+
+            }
+
             var responseData = await db.UpdateBrand(BrandTblDTO.BrandId, BrandTblDTO);
 
             {

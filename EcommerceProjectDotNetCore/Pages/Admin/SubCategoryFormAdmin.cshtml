@@ -47,8 +47,20 @@
                     <h4 class="mb-2 text-center">Add New SubCategory 🗂️</h4>
                     <p class="mb-4 text-center">Easily manage your Subcategory details below</p>
 
-           
-
+                   @*  start :-  error msg show   *@
+                        @if (!string.IsNullOrEmpty(Model.Message))
+                        {
+                            <div class="alert alert-success">
+                                @Model.Message
+                            </div>
+                        }
+                        @if (!string.IsNullOrEmpty(Model.Error))
+                        {
+                            <div class="alert alert-error">
+                                @Model.Error
+                            </div>
+                        }
+                    @*  end :-  error msg show   *@
                        
 
                         <!-- Category Id -->
@@ -75,6 +87,9 @@
                             <label class="form-label">SubCategory Icon</label>
                             <input asp-for="SubCategoryTblDTO.Icon" class="form-control" placeholder="Enter icon class (e.g. bx bx-car)" />
                             <span class="text-danger" asp-validation-for="SubCategoryTblDTO.Icon"></span>
+
+                            <input type="hidden" asp-for="SubCategoryTblDTO.IconPath" />
+
                             @*  <input asp-for="RegModel.FileUpload" /> *@
                            @*  <small class="text-muted">Use icon classes from your icon set (Boxicons, FontAwesome, etc.)</small> *@
 
@@ -118,18 +133,7 @@
                 </div>
             </div>
             <!-- /Add Category Card -->
-                @if (!string.IsNullOrEmpty(Model.Message))
-                {
-                    <div class="alert alert-success">
-                        @Model.Message
-                    </div>
-                }
-                @if (!string.IsNullOrEmpty(Model.Error))
-                {
-                    <div class="alert alert-error">
-                        @Model.Error
-                    </div>
-                }
+              
         </div>
     </div>
 </div>

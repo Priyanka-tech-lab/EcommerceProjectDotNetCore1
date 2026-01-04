@@ -245,7 +245,7 @@ namespace EcommerceProjectDotNetCore.NTier
                     return "Model is null";
                 }
 
-                var Data = await db.GetData("Select * from BrandTbl Where Brand=@Brand and BrandId=@BrandId", new SqlParameter[] {
+                var Data = await db.GetData("Select * from BrandTbl Where Brand=@Brand and BrandId!=@BrandId", new SqlParameter[] {
                     new SqlParameter("@Brand",Model.Brand),
                     new SqlParameter("@BrandId",BranddId)
                 });
@@ -266,7 +266,7 @@ namespace EcommerceProjectDotNetCore.NTier
                     return Data["Error"].ToString();
                 }
                 // Upload new image only if selected
-                if (Model.Icon != null)
+                if (Model.Icon != null && Model.Icon.Length > 0)
                 {
                     string ImgName = DateTime.Now.ToString("ddMMyyyyhhmmssfff");
                     string Ext = Path.GetExtension(Model.Icon.FileName);

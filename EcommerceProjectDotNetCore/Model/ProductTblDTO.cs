@@ -25,7 +25,7 @@ namespace EcommerceProjectDotNetCore.Model
 
         // Start :- ________________________________________________ThirdCategoryId
         [Required(ErrorMessage = "Please Enter Third CategoryId")]   
-        public string? ThirdCategoryId { get; set; }
+        public int? ThirdCategoryId { get; set; }
         // End :- _________________________________________________ThirdCategoryId
 
 
@@ -52,7 +52,7 @@ namespace EcommerceProjectDotNetCore.Model
 
 
         // Start :- ________________________________________________Icon
-        [Required(ErrorMessage = "Please Upload Image/Icon")]
+       // [Required(ErrorMessage = "Please Upload Image/Icon")]
         public IFormFile? Icon { get; set; }
         // End :- _________________________________________________Icon
 

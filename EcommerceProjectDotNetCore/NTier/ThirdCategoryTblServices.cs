@@ -250,7 +250,7 @@ namespace EcommerceProjectDotNetCore.NTier
                     return "Model is null";
                 }
 
-                var Data = await db.GetData("Select * from ThirdCategoryTbl Where ThirdCategory=@ThirdCate and ThirdCategoryId=@ThirdCateId", new SqlParameter[] {
+                var Data = await db.GetData("Select * from ThirdCategoryTbl Where ThirdCategory=@ThirdCate and ThirdCategoryId!=@ThirdCateId", new SqlParameter[] {
                     new SqlParameter("@ThirdCate",Model.ThirdCategory),
                     new SqlParameter("@ThirdCateId",ThirdCateId)
                 });
@@ -270,7 +270,7 @@ namespace EcommerceProjectDotNetCore.NTier
                 {
                     return Data["Error"].ToString();
                 }
-                if (Model.Icon != null)
+                if (Model.Icon != null && Model.Icon.Length > 0)
                 {
                     string ImgName = DateTime.Now.ToString("ddMMyyyyhhmmssfff");
                     string Ext = Path.GetExtension(Model.Icon.FileName);

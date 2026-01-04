@@ -41,7 +41,7 @@ namespace EcommerceProjectDotNetCore.Pages.Admin
 
 
         // end :-for category fill in product _______
-        public async Task<IActionResult> OnGet()
+        public async Task<IActionResult> OnGet(int EditId)
         {
             // 1. Start :- For Country DropDown List __________
             var ResponseData = await dbConnector.GetData("select * from CountryTbl");
@@ -61,8 +61,36 @@ namespace EcommerceProjectDotNetCore.Pages.Admin
                     }
                 }
             }
-            return Page();
+
+           // return Page();
             // 1. End :- For Category DropDown List __________
+
+            //start :-edit
+
+            if (EditId > 0)
+            {
+                var responseData = await adb.GetByAreaId(EditId);
+
+                if (responseData != null)
+                {
+
+                    if (responseData.ContainsKey("Model"))
+                    {
+                        AreaTblDTO = (AreaTblDTO)responseData["Model"];
+
+                    }
+                    else if (responseData.ContainsKey("Error"))
+                    {
+                        Error = (string)responseData["Error"];
+                    }
+
+
+                }
+
+            }
+
+            return Page();
+            //end :-edit
 
 
         }
@@ -84,5 +112,20 @@ namespace EcommerceProjectDotNetCore.Pages.Admin
 
         }
         // End :-Insert Product
+
+
+        public async Task<IActionResult> OnPostUpdateArea()
+        {
+            var responseData = await adb.UpdateAreaTbl(AreaTblDTO.AreaId, AreaTblDTO);
+            {
+                if (!string.IsNullOrEmpty(responseData))
+                {
+                    Message = responseData;
+                }
+                return Page();
+            }
+
+            // End Update Third Category
+        }
     }
 }

@@ -51,33 +51,33 @@ namespace EcommerceProjectDotNetCore.Pages.Admin
         // End :- for brand fill in product-------
 
 
-         // Start :- Fill Category Function Create ___________________________________________________________________________________
-  public async Task<IActionResult> FillCategory()
-  {
-      // 1. Start :- For Category DropDown List __________
-      var ResponseData = await dbConnector.GetData("select * from CategoryTbl");
-      if (ResponseData.ContainsKey("Data"))
-      {
-          DataTable dt = ResponseData["Data"] as DataTable;
-          if (dt != null)
-          {
-              DropCategoryList = new List<SelectListItem>();
-              for (int i = 0; i < dt.Rows.Count; i++)
-              {
-                  DropCategoryList.Add(new SelectListItem
-                  {
-                      Value = dt.Rows[i]["CategoryId"].ToString(),
-                      Text = dt.Rows[i]["Category"].ToString()
-                  });
-              }
-          }
-      }
-      return Page();
-      // 1. End :- For Category DropDown List __________
+        // Start :- Fill Category Function Create ___________________________________________________________________________________
+        public async Task<IActionResult> FillCategory()
+        {
+            // 1. Start :- For Category DropDown List __________
+            var ResponseData = await dbConnector.GetData("select * from CategoryTbl");
+            if (ResponseData.ContainsKey("Data"))
+            {
+                DataTable dt = ResponseData["Data"] as DataTable;
+                if (dt != null)
+                {
+                    DropCategoryList = new List<SelectListItem>();
+                    for (int i = 0; i < dt.Rows.Count; i++)
+                    {
+                        DropCategoryList.Add(new SelectListItem
+                        {
+                            Value = dt.Rows[i]["CategoryId"].ToString(),
+                            Text = dt.Rows[i]["Category"].ToString()
+                        });
+                    }
+                }
+            }
+            return Page();
+            // 1. End :- For Category DropDown List __________
 
 
 
-  }
+        }
 
 
         // End :- Fill Category Function Create ___________________________________________________________________________________
@@ -139,23 +139,35 @@ namespace EcommerceProjectDotNetCore.Pages.Admin
 
 
             await FillCategory();
-           await FillBrand();
-           return Page();
+            await FillBrand();
+            return Page();
 
         }
 
         // Start :-Insert Product
         public async Task<IActionResult> OnPostCreateProduct()
         {
-            var ResponseData = await pdb.AddProduct(ProductTblDTO);
+            if (ProductTblDTO.Icon == null)
             {
-                if (!string.IsNullOrEmpty(ResponseData))
+                ModelState.AddModelError("ProductTblDTO.Icon", "Please select an image");
+                // fill category drop in the subcategory
+                await FillCategory();
+                await FillBrand();
+
+            }
+            else if (!ModelState.IsValid)
+            {
+                var ResponseData = await pdb.AddProduct(ProductTblDTO);
                 {
-                    Message = ResponseData;
+                    if (!string.IsNullOrEmpty(ResponseData))
+                    {
+                        Message = ResponseData;
+                    }
+
                 }
                 return Page();
             }
-
+            return Page();
         }
         // End :-Insert Product
 
@@ -163,17 +175,22 @@ namespace EcommerceProjectDotNetCore.Pages.Admin
 
         public async Task<IActionResult> OnPostUpdateProduct()
         {
-            var responseData = await pdb.UpdateProduct(ProductTblDTO.ProductId, ProductTblDTO);
-
+            if (ModelState.IsValid)
             {
+                var responseData = await pdb.UpdateProduct(
+                    ProductTblDTO.ProductId,
+                    ProductTblDTO
+                );
+
                 if (!string.IsNullOrEmpty(responseData))
                 {
                     Message = responseData;
                 }
-                return Page();
             }
 
-
+            await FillCategory();
+            await FillBrand();
+            return Page();
         }
 
         // End :- Update Product

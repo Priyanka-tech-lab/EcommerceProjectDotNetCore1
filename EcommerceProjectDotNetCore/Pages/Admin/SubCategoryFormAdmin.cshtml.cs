@@ -8,6 +8,7 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using System.Data;
+using static System.Net.Mime.MediaTypeNames;
 
 
 namespace EcommerceProjectDotNetCore.Pages.Admin
@@ -20,7 +21,7 @@ namespace EcommerceProjectDotNetCore.Pages.Admin
 
         private readonly ISubCategoryTblServices sdb;
 
-        public SubCategoryFormAdminModel(ICategoryTblServices db, DbConnector dbConnector,ISubCategoryTblServices sdb)
+        public SubCategoryFormAdminModel(ICategoryTblServices db, DbConnector dbConnector, ISubCategoryTblServices sdb)
         {
             this.db = db;
             this.dbConnector = dbConnector;
@@ -41,14 +42,12 @@ namespace EcommerceProjectDotNetCore.Pages.Admin
         public CategoryTblDTO CategoryTblDTO { get; set; }
 
 
-            // Below Line for fill category in the subate
-        public  List<SelectListItem> DropCategoryList { get; set; }
+        // Below Line for fill category in the subate
+        public List<SelectListItem> DropCategoryList { get; set; }
         // End :- for category fill in sub category ..
 
-
-
-        // 1. For Category DropDown List __________
-        public async Task<IActionResult> OnGet(int EditId)
+        // start :- fill category drop in the subcategory
+        private async Task  FillCategoryDrop()
         {
             //start :- category fill in sub category
             var ResponseData = await dbConnector.GetData("select * from CategoryTbl");
@@ -60,18 +59,26 @@ namespace EcommerceProjectDotNetCore.Pages.Admin
                 if (dt != null)
                 {
                     DropCategoryList = new List<SelectListItem>();
-                    for (int i = 0; i < dt.Rows.Count; i++)
+                    for (int i = 0; i<dt.Rows.Count; i++)
                     {
                         DropCategoryList.Add(new SelectListItem()
-                        {
-                            Text = dt.Rows[i]["Category"].ToString(),
+        {
+            Text = dt.Rows[i]["Category"].ToString(),
                             Value = dt.Rows[i]["CategoryId"].ToString(),
 
                         });
                     }
-                }
+}
             }
             //start :- category fill in sub category
+        }
+        // end :- fill category drop in the subcategory
+
+        // 1. For Category DropDown List __________
+        public async Task<IActionResult> OnGet(int EditId)
+        {
+            // fill category drop in the subcategory
+              await FillCategoryDrop();
 
 
             //start :-edit
@@ -111,14 +118,32 @@ namespace EcommerceProjectDotNetCore.Pages.Admin
 
         public async Task<IActionResult> OnPostCreateSubCategory()
         {
-            var ResponseData = await sdb.AddSubCategory(SubCategoryTblDTO);
+            if (SubCategoryTblDTO.Icon == null)
             {
-                if(!string.IsNullOrEmpty(ResponseData))
-                {
-                    Message = ResponseData;
-                }
-                return Page();
+                ModelState.AddModelError("SubCategoryTblDTO.Icon", "Please select an image");
+                await FillCategoryDrop();
+
             }
+
+            else if (!ModelState.IsValid)
+            {
+                var ResponseData = await sdb.AddSubCategory(SubCategoryTblDTO);
+                {
+                    if (!string.IsNullOrEmpty(ResponseData))
+                    {
+                        Message = ResponseData;
+                    }
+                    return Page();
+                }
+
+            }
+            return Page();
+          
+           
+
+            //
+
+
         }
 
         // End Insert Sub Category ______________
@@ -128,19 +153,42 @@ namespace EcommerceProjectDotNetCore.Pages.Admin
 
         public async Task<IActionResult> OnPostUpdateSubCategory()
         {
-            var ResponseData = await sdb.UpdateSubCategory(SubCategoryTblDTO.SubCategoryId,SubCategoryTblDTO);
-        
 
-
-            if (!string.IsNullOrEmpty(ResponseData))
+            if (!ModelState.IsValid)
             {
-                Message = ResponseData;
+
+                // return Page();
+                var ResponseData = await sdb.UpdateSubCategory(SubCategoryTblDTO.SubCategoryId, SubCategoryTblDTO);
+                {
+                    if (!string.IsNullOrEmpty(ResponseData))
+                    {
+                        Message = ResponseData;
+
+                    }
+                    return Page();
+                }
+
 
             }
             return Page();
+
+
+
+
         }
 
         // start :- Update SubCategory ____________________
+
+
+
+
+
+
+
+
+
+
+
     }
 
 }

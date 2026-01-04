@@ -40,10 +40,8 @@ namespace EcommerceProjectDotNetCore.Pages.Admin
         // end :-for category fill in third category _______
 
 
-
-        public async Task<IActionResult> OnGet(int EditId)
+        private async Task FillCategoryDrop()
         {
-
             // 1. Start :- For Category DropDown List __________
             var ResponseData = await dbConnector.GetData("select * from CategoryTbl");
 
@@ -67,7 +65,15 @@ namespace EcommerceProjectDotNetCore.Pages.Admin
 
 
             // 1. End :- For Category DropDown List __________
+        }
 
+
+        public async Task<IActionResult> OnGet(int EditId)
+        {
+
+
+            // fill category drop in the subcategory
+            await FillCategoryDrop();
 
 
 
@@ -106,14 +112,27 @@ namespace EcommerceProjectDotNetCore.Pages.Admin
         // Start :-Insert Third Category
         public async Task<IActionResult> OnPostCreateThirdCategory()
         {
-            var ResponseData = await tdb.AddThirdCategory(ThirdCategoryTblDTO);
+            if (ThirdCategoryTblDTO.Icon == null)
             {
-                if (!string.IsNullOrEmpty(ResponseData))
+                ModelState.AddModelError("ThirdCategoryTblDTO.Icon", "Please select an image");
+                // fill category drop in the subcategory
+                 await FillCategoryDrop();
+
+            }
+            else if (!ModelState.IsValid)
+            {
+                var ResponseData = await tdb.AddThirdCategory(ThirdCategoryTblDTO);
                 {
-                    Message = ResponseData;
+                    if (!string.IsNullOrEmpty(ResponseData))
+                    {
+                        Message = ResponseData;
+                    }
+                   
                 }
                 return Page();
             }
+            return Page();
+               
 
 
         }
@@ -123,14 +142,21 @@ namespace EcommerceProjectDotNetCore.Pages.Admin
 
         public async Task<IActionResult> OnPostUpdateThirdCategory()
         {
-            var responseData = await tdb.UpdateThirdCategory(ThirdCategoryTblDTO.ThirdCategoryId, ThirdCategoryTblDTO);
+            if (!ModelState.IsValid)
             {
-                if (!string.IsNullOrEmpty(responseData))
+                // return Page();
+
+                var responseData = await tdb.UpdateThirdCategory(ThirdCategoryTblDTO.ThirdCategoryId, ThirdCategoryTblDTO);
                 {
-                    Message = responseData;
+                    if (!string.IsNullOrEmpty(responseData))
+                    {
+                        Message = responseData;
+                    }
+                    return Page();
                 }
-                return Page();
             }
+            return Page();
+           
 
             // End Update Third Category
         }

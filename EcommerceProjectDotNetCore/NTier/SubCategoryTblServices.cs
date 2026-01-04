@@ -25,13 +25,13 @@ namespace EcommerceProjectDotNetCore.NTier
     {
         private readonly DbConnector db;
         private readonly IWebHostEnvironment webHostEnvironment;
-       // private readonly ISubCategoryTblServices sdb;
+        // private readonly ISubCategoryTblServices sdb;
 
-        public SubCategoryTblServices(DbConnector db,IWebHostEnvironment webHostEnvironment)
+        public SubCategoryTblServices(DbConnector db, IWebHostEnvironment webHostEnvironment)
         {
             this.db = db;
             this.webHostEnvironment = webHostEnvironment;
-           // this.sdb = sdb;
+            // this.sdb = sdb;
 
 
         }
@@ -97,7 +97,7 @@ namespace EcommerceProjectDotNetCore.NTier
 
                 // for if category already exist
                 var returnResponse = await db.InsertUpdateDelete("Insert into SubCategoryTbl(SubCategory, CategoryId, Icon, Status, EntryDate) values(@SubCategory,@CategoryId,@Icon,@Status,GETDATE())", new SqlParameter[] {
-               
+
                  new SqlParameter("@SubCategory",Model.SubCategory),
                  new SqlParameter("@CategoryId",Model.CategoryId),
                  new SqlParameter("@Icon",Model.IconPath),
@@ -119,12 +119,12 @@ namespace EcommerceProjectDotNetCore.NTier
                 return Ex.ToString();
 
             }
-          
+
 
 
         }
         //1. End Insert SubCategory_________________________________
-       
+
         // 2.Start Select SubCategory_________________________________
         public async Task<Dictionary<string, object>> GetBySubCategoryId(int SubCateId)
         {
@@ -201,7 +201,7 @@ namespace EcommerceProjectDotNetCore.NTier
                             SubCateList.Add(new SubCategoryTblDTO()
                             {
                                 SubCategoryId = Convert.ToInt32(row["SubCategoryId"]),
-                                CategoryId =  Convert.ToInt32(row["CategoryId"].ToString()),
+                                CategoryId = Convert.ToInt32(row["CategoryId"].ToString()),
                                 SubCategory = row["SubCategory"].ToString(),
                                 IconPath = row["Icon"].ToString(),
                                 Status = row["Status"].ToString(),
@@ -209,7 +209,7 @@ namespace EcommerceProjectDotNetCore.NTier
 
                             });
 
-                         
+
                         }
 
                         return new Dictionary<string, object>()
@@ -225,7 +225,7 @@ namespace EcommerceProjectDotNetCore.NTier
                         {"Error",  returnResponse["Error"] }
                     };
                 }
-               return returnResponse;
+                return returnResponse;
 
 
 
@@ -233,7 +233,7 @@ namespace EcommerceProjectDotNetCore.NTier
             catch (Exception Ex)
             {
 
-              //throw;
+                //throw;
 
                 return new Dictionary<string, object>() {
                     {"Error",Ex.ToString() }
@@ -251,16 +251,16 @@ namespace EcommerceProjectDotNetCore.NTier
             {
 
                 if (SubCateId == 0)
-                
+
                     return "SubCategoryId is Zero";
-             
+
 
                 if (Model == null)
                 {
                     return "Model is null";
                 }
 
-                var Data = await db.GetData("Select * from SubCategoryTbl Where SubCategory=@SubCate and SubCategoryId=@SubCateId", new SqlParameter[] {
+                var Data = await db.GetData("Select * from SubCategoryTbl Where SubCategory=@SubCate and SubCategoryId!=@SubCateId", new SqlParameter[] {
                     new SqlParameter("@SubCate",Model.SubCategory),
                     new SqlParameter("@SubCateId",SubCateId)
                 });
@@ -281,7 +281,7 @@ namespace EcommerceProjectDotNetCore.NTier
                     return Data["Error"].ToString();
                 }
 
-                if (Model.Icon != null)
+                if (Model.Icon != null && Model.Icon.Length > 0)
                 {
                     string ImgName = DateTime.Now.ToString("ddMMyyyyhhmmssfff");
                     string Ext = Path.GetExtension(Model.Icon.FileName);
@@ -302,7 +302,7 @@ namespace EcommerceProjectDotNetCore.NTier
                 });
                 if (returnResponse.ContainsKey("Status"))
                 {
-                    return "Your Registration Successfully Updated.";
+                    return "Your Subcategory Successfully Updated.";
 
                 }
                 else

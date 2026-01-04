@@ -53,6 +53,12 @@
                                 <option value="2">Maharashtra</option> *@
                             </select>
                             <span class="text-danger" asp-validation-for="AreaTblDTO.StateId"></span>
+
+
+                            @*  Here Use Hidden Field For SubCategoryId to retain value during edit *@
+                            <input type="hidden" id="hdnStateId"
+                                   value="@Model.AreaTblDTO?.StateId" />
+                            @*  Here Use Hidden Field For SubCategoryId to retain value during edit *@
                         </div>
 
                         <!-- City -->
@@ -65,6 +71,13 @@
                             </select>
                             <span class="text-danger" asp-validation-for="AreaTblDTO.CityId"></span>
                         </div>
+
+
+
+                        <input type="hidden" id="hdnCityId"
+                               value="@Model.AreaTblDTO?.CityId" />
+
+
 
                         <!-- Area Name -->
                         <div class="mb-3">
@@ -90,6 +103,9 @@
                             </select>
                             <span class="text-danger" asp-validation-for="AreaTblDTO.Status"></span>
                         </div>
+
+
+                        <input type="hidden" asp-for="AreaTblDTO.AreaId" />
 
                         <!-- Submit -->
                        @*  <input type="submit" name="BtnSaveArea" value="Add Area" class="btn btn-primary d-grid w-100" /> *@
@@ -147,13 +163,32 @@
     <script>
 
         // for state according to country
-          // Note :- then edit automaticall FillSubCategoryByCategory
-           // $(document).ready(function () {
-           //         var CountryId = $("#dropCountry").val();
-           //         if (CountryId) {
-           //               FillStateByCountry(CountryId); // edit time auto call
-           //     }
-           // });
+          // Note :- Start :- then edit automaticall FillSubCategoryByCategory
+            $(document).ready(function () {
+                    var CountryId = $("#dropCountry").val();
+                    if (CountryId) {
+                          FillStateByCountry(CountryId); // edit time auto call
+                }
+            });
+           // Note :- End :- then edit automaticall FillSubCategoryByCategory
+
+
+
+        //            $(document).ready(function () {
+        //     var CountryId = $("#dropCountry").val();
+        //     if (CountryId) {
+        //         FillStateByCountry(CountryId);
+        //     }
+
+        //     var StateId = $("#dropState").val();
+        //     if (StateId) {
+        //         FillCityByState(StateId);
+        //     }
+        // });
+
+           
+
+       // });
 
 
         // Note   here is the change event for category dropdown :- if Selection category then according to subcategory fill

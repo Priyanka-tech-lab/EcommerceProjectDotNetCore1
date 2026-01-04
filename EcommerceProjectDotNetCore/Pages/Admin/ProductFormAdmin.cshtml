@@ -53,32 +53,44 @@
                             <label class="form-label">Category Id</label>
                             <select id="dropCat" asp-for="ProductTblDTO.CategoryId" class="form-select" asp-items="Model.DropCategoryList">
                                 @* <option value="0" selected>Select Status</option> *@
-                               
+
                             </select>
                             <span class="text-danger" asp-validation-for="ProductTblDTO.CategoryId"></span>
                         </div>
 
 
-                     
+
                         <!-- SubCategory Id -->
                         <div class="mb-3">
                             <label class="form-label">SubCategory Id</label>
                             <select id="dropSubCategory" asp-for="ProductTblDTO.SubCategoryId" class="form-select">
                                 @* <option value="0" selected>Select Status</option> *@
-                               
+
                             </select>
                             <span class="text-danger" asp-validation-for="ProductTblDTO.SubCategoryId"></span>
                         </div>
+
+                        @*  Here Use Hidden Field For SubCategoryId to retain value during edit *@
+                        <input type="hidden" id="hdnSubCategoryId"
+                               value="@Model.ProductTblDTO?.SubCategoryId" />
+                        @*  Here Use Hidden Field For SubCategoryId to retain value during edit *@
+
 
                         <!-- ThirdCategory Id -->
                         <div class="mb-3">
                             <label class="form-label">ThirdCategory Id</label>
                             <select id="dropThirdCategory" asp-for="ProductTblDTO.ThirdCategoryId" class="form-select">
                                 @* <option value="0" selected>Select Status</option> *@
-                              
+
                             </select>
                             <span class="text-danger" asp-validation-for="ProductTblDTO.ThirdCategoryId"></span>
                         </div>
+
+                        @*  Here Use Hidden Field For SubCategoryId to retain value during edit *@
+                        <input type="hidden" id="hdnThirdCategoryId"
+                               value="@Model.ProductTblDTO?.ThirdCategoryId" />
+                        @*  Here Use Hidden Field For SubCategoryId to retain value during edit *@
+
 
                         <!-- Product Name -->
                         <div class="mb-3">
@@ -99,7 +111,7 @@
                             <label class="form-label">Brand</label>
                             <select asp-for="ProductTblDTO.BrandId" class="form-select" id="DropBrand" asp-items="Model.DropBrandList">
                                 @* <option value="0" selected>Select Status</option> *@
-                             
+
                             </select>
                             <span class="text-danger" asp-validation-for="ProductTblDTO.BrandId"></span>
                         </div>
@@ -119,9 +131,10 @@
                             <span class="text-danger" asp-validation-for="ProductTblDTO.Icon"></span>
                             @*  <input asp-for="RegModel.FileUpload" /> *@
                             @*  <small class="text-muted">Use icon classes from your icon set (Boxicons, FontAwesome, etc.)</small> *@
-                          
-                            
+
+
                             <input type="hidden" asp-for="ProductTblDTO.ProductId" />
+                            <input type="hidden" asp-for="ProductTblDTO.IconPath" />
 
                             <!--  @* Show image only when editing *@ -->
                             @if (Model.ProductTblDTO != null && !string.IsNullOrEmpty(Model.ProductTblDTO.IconPath))
@@ -146,7 +159,7 @@
 
                         @if (string.IsNullOrEmpty(Request.Query["EditId"].ToString()))
                         {
-                          
+
                             <input type="submit" name="BtnSaveProduct" asp-page-handler="CreateProduct" value="Add Product" class="btn btn-primary d-grid w-100" />
 
                         }
@@ -166,7 +179,6 @@
                     </div>
                 </div>
                 <!-- /Add Category Card -->
-               
                 @if (!string.IsNullOrEmpty(Model.Message))
                 {
                     <div class="alert alert-success">
@@ -199,6 +211,61 @@
 
     <script>
 
+
+        // start :-  Note :- then Edit autometically fill subcategoryBycategory
+
+
+        // $(document).ready(function(){
+        //     var catId = $("#dropCat").val();
+
+        //     if(catId)
+        //     {
+        //         FillSubCategoryByCategory(catId);
+        //     }
+        // })
+        //   // start :-  Note :- then Edit autometically fill subcategoryBycategory
+
+        //     // start :-  Note :- then Edit autometically fill thirdcategoryBysubcategory
+        // $(document).ready(function(){
+        //     var SubCatId = $("#dropSubCategory").val();
+
+        //     if(SubCatId)
+        //     {
+        //        FillThirdCategoryBySubCategory(SubCatId);
+        //     }
+        // })
+
+
+        ///////////////////////////////////////////////////////////// here is demo using time out
+        //         $(document).ready(function () {
+
+        //     var catId = $("#dropCat").val();
+        //     if (catId) {
+        //         FillSubCategoryByCategory(catId);
+        //     }
+
+        //     setTimeout(function () {
+        //         var subCatId = $("#hdnSubCategoryId").val();
+        //         if (subCatId) {
+        //             FillThirdCategoryBySubCategory(subCatId);
+        //         }
+        //     }, 300);
+
+        // });
+        /////////////////////////////////////////////////////////////////
+
+                $(document).ready(function () {
+
+            var catId = $("#dropCat").val();
+            if (catId) {
+                FillSubCategoryByCategory(catId);
+            }
+        });
+
+
+          // end :-  Note :- then Edit autometically fill thirdcategoryBysubcategory
+
+
         // Note   here is the change event for category dropdown :- if Selection category then according to subcategory fill
           $("#dropCat").change(() => {
               var CatId = $("#dropCat").val();
@@ -217,7 +284,7 @@
           });
 
     </script>
-     
+
 
 }
 

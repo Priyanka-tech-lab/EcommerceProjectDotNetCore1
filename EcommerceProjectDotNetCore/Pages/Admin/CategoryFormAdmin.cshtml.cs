@@ -11,7 +11,7 @@ namespace EcommerceProjectDotNetCore.Pages.Admin
 {
     public class CategoryFormAdminModel : PageModel
     {
-       
+
 
         private readonly ICategoryTblServices db;
 
@@ -21,17 +21,17 @@ namespace EcommerceProjectDotNetCore.Pages.Admin
         public CategoryFormAdminModel(ICategoryTblServices db)
         {
             this.db = db;
-          
+
         }
 
         [BindProperty]
         public CategoryTblDTO? CategoryTblDTO { get; set; }
 
-        public string Message { get; set; } 
+        public string Message { get; set; }
         public string Error { get; set; }
 
 
-        public async Task<IActionResult> OnGet (int EditId)
+        public async Task<IActionResult> OnGet(int EditId)
         {
             if (EditId > 0)
             {
@@ -46,7 +46,7 @@ namespace EcommerceProjectDotNetCore.Pages.Admin
                     {
                         Error = (string)responseData["Error"];
                     }
-                   
+
                 }
 
             }
@@ -58,14 +58,28 @@ namespace EcommerceProjectDotNetCore.Pages.Admin
 
         public async Task<IActionResult> OnPostCreateCategory()
         {
-            var ResponseData = await db.AddCategory(CategoryTblDTO);
+            if (CategoryTblDTO.Icon == null)
             {
-                if (!string.IsNullOrEmpty(ResponseData))
-                {
-                    Message = ResponseData;
-                }
-             return Page();
+                ModelState.AddModelError("CategoryTblDTO.Icon", "Please select an image");
+
             }
+            else if (!ModelState.IsValid)
+            {
+                var ResponseData = await db.AddCategory(CategoryTblDTO);
+                {
+                    if (!string.IsNullOrEmpty(ResponseData))
+                    {
+                        Message = ResponseData;
+                    }
+
+                }
+                return Page();
+            }
+            return Page();
+
+
+
+
         }
 
         // 1.End :- ________________________________________________ OnPostCreateCate
@@ -75,6 +89,12 @@ namespace EcommerceProjectDotNetCore.Pages.Admin
         // start :- Update Category ____________________
         public async Task<IActionResult> OnPostUpdateCategory()
         {
+            if (!ModelState.IsValid)
+            {
+                return Page();
+            }
+
+
             var responseData = await db.UpdateCategory(CategoryTblDTO.CategoryId, CategoryTblDTO);
 
             {
@@ -83,9 +103,13 @@ namespace EcommerceProjectDotNetCore.Pages.Admin
                     Message = responseData;
                 }
                 return Page();
+
+                //
+
+
             }
-        
-           
+
+
         }
         // End :- Update Category ____________________
 

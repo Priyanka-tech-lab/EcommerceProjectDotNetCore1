@@ -46,6 +46,20 @@
                     <h4 class="mb-2 text-center">Add New ThirdCategory 🗂️ </h4>
                         <p class="mb-4 text-center">Easily manage your ThirdCategory details below</p>
 
+                        <!-- /Add Category Card -->
+                        @if (!string.IsNullOrEmpty(Model.Message))
+                        {
+                            <div class="alert alert-success">
+                                @Model.Message
+                            </div>
+                        }
+                        @if (!string.IsNullOrEmpty(Model.Error))
+                        {
+                            <div class="alert alert-error">
+                                @Model.Error
+                            </div>
+                        }
+
                         <input type="hidden" asp-for="ThirdCategoryTblDTO.ThirdCategoryId" />
 
 
@@ -91,6 +105,9 @@
                             @*  <input asp-for="RegModel.FileUpload" /> *@
                            @*  <small class="text-muted">Use icon classes from your icon set (Boxicons, FontAwesome, etc.)</small> *@
 
+                            <input type="hidden" asp-for="ThirdCategoryTblDTO.IconPath" />
+
+
                             <!--  @* Show image only when editing *@ -->
                             @if (Model.ThirdCategoryTblDTO != null && !string.IsNullOrEmpty(Model.ThirdCategoryTblDTO.IconPath))
                             {
@@ -135,19 +152,7 @@
                 </div>
             </div>
             <!-- /Add Category Card -->
-                <!-- /Add Category Card -->
-                @if (!string.IsNullOrEmpty(Model.Message))
-                {
-                    <div class="alert alert-success">
-                        @Model.Message
-                    </div>
-                }
-                @if (!string.IsNullOrEmpty(Model.Error))
-                {
-                    <div class="alert alert-error">
-                        @Model.Error
-                    </div>
-                }
+             
         </div>
     </div>
 </div>
@@ -189,9 +194,10 @@
                 FillSubCategoryByCategory(catId); // edit time auto call
             }
         });
+               // Note :- then edit automaticall FillSubCategoryByCategory
 
 
-      // Note   here is the change event for category dropdown :- if Selection category then according to subcategory fill
+        // Note   here is the change event for category dropdown :- if Selection category then according to subcategory fill
         $("#dropCat").change(() => {
             var CatId = $("#dropCat").val();
              //  console.log(CatId);

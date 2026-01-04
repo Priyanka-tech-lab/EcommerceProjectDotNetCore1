@@ -65,6 +65,9 @@
                             <span class="text-danger" asp-validation-for="BrandTblDTO.Icon"></span>
 
 
+                            @* note :-  This keeps old image path during update *@
+                            <input type="hidden" asp-for="BrandTblDTO.IconPath" />
+
                             <!--  @* Show image only when editing *@ -->
                             @if (Model.BrandTblDTO != null && !string.IsNullOrEmpty(Model.BrandTblDTO.IconPath))
                             {

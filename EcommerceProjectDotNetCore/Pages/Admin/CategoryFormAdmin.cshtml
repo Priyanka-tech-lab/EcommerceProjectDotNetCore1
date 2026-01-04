@@ -46,6 +46,19 @@
                         <h4 class="mb-2 text-center">Add New Category 🗂️</h4>
                         <p class="mb-4 text-center">Easily manage your category details below</p>
 
+                        @if (!string.IsNullOrEmpty(Model.Message))
+                        {
+                            <div class="alert alert-success">
+                                @Model.Message
+                            </div>
+                        }
+                        @if (!string.IsNullOrEmpty(Model.Error))
+                        {
+                            <div class="alert alert-error">
+                                @Model.Error
+                            </div>
+                        }
+
 
 
                         <!-- Category Name -->
@@ -61,6 +74,10 @@
                           
                             <input asp-for="CategoryTblDTO.Icon" type="file" class="form-control" />
                             <input type="hidden" asp-for="CategoryTblDTO.CategoryId" />
+
+                            @* note :-  This keeps old image path during update *@
+                            <input type="hidden" asp-for="CategoryTblDTO.IconPath" />  
+
 
 
                             <span class="text-danger" asp-validation-for="CategoryTblDTO.Icon"></span>
@@ -113,18 +130,7 @@
                     </div>
                 </div>
                 <!-- /Add Category Card -->
-                @if (!string.IsNullOrEmpty(Model.Message))
-                {
-                    <div class="alert alert-success">
-                        @Model.Message
-                    </div>
-                }
-                @if (!string.IsNullOrEmpty(Model.Error))
-                {
-                    <div class="alert alert-error">
-                        @Model.Error
-                    </div>
-                }
+              
             </div>
         </div>
     </div>

@@ -174,7 +174,7 @@ namespace EcommerceProjectDotNetCore.NTier
                         }
                         return new Dictionary<string, object>()
                             {
-                                {"ProductList",AreaList }
+                               {"AreaList", AreaList }
                             };
                     }
 
@@ -280,7 +280,7 @@ namespace EcommerceProjectDotNetCore.NTier
                 }
 
                 var Data = await db.GetData("Select * from AreaTbl Where AreaName=@AreaName and AreaId=@AreaId", new SqlParameter[] {
-                    new SqlParameter("@Name",Model.AreaName),
+                    new SqlParameter("@AreaName",Model.AreaName),
                     new SqlParameter("@AreaId",AreaPId)
                 });
 

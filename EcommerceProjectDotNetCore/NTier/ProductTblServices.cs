@@ -143,7 +143,8 @@ namespace EcommerceProjectDotNetCore.NTier
                             ProduTblDTO.Price = Convert.ToInt32(editDt.Rows[0]["Price"]);
                             ProduTblDTO.CategoryId = editDt.Rows[0]["CategoryId"].ToString();
                             ProduTblDTO.SubCategoryId = Convert.ToInt32(editDt.Rows[0]["SubCategoryId"]);
-                            ProduTblDTO.ThirdCategoryId = editDt.Rows[0]["ThirdCategoryId"].ToString();
+                            ProduTblDTO.ThirdCategoryId = Convert.ToInt32(editDt.Rows[0]["ThirdCategoryId"]);
+
                             ProduTblDTO.IconPath = editDt.Rows[0]["Photo"].ToString();
                             ProduTblDTO.Description = editDt.Rows[0]["Description"].ToString();
                             ProduTblDTO.Status = editDt.Rows[0]["Status"].ToString();
@@ -202,7 +203,7 @@ namespace EcommerceProjectDotNetCore.NTier
                                 Price = Convert.ToInt32(row["Price"]),
                                 CategoryId = row["CategoryId"].ToString(),
                                 SubCategoryId = Convert.ToInt32(row["SubCategoryId"]),
-                                ThirdCategoryId = row["ThirdCategoryId"].ToString(),
+                                ThirdCategoryId = Convert.ToInt32(row["ThirdCategoryId"]),
                                 BrandId = Convert.ToInt32(row["BrandId"]),
                                 IconPath = row["Photo"].ToString(),
                                 Description = row["Description"].ToString(),
@@ -262,7 +263,7 @@ namespace EcommerceProjectDotNetCore.NTier
                     return "Model is null";
                 }
 
-                var Data = await db.GetData("Select * from PRoductTbl Where Name=@Name and ProductId=@ProductId", new SqlParameter[] {
+                var Data = await db.GetData("Select * from PRoductTbl Where Name=@Name and ProductId!=@ProductId", new SqlParameter[] {
                     new SqlParameter("@Name",Model.Name),
                     new SqlParameter("@ProductId",ProdId)
                 });
@@ -283,7 +284,7 @@ namespace EcommerceProjectDotNetCore.NTier
                     return Data["Error"].ToString();
                 }
                 // Upload new image only if selected
-                if (Model.Icon != null)
+                if (Model.Icon != null && Model.Icon.Length > 0)
                 {
                     string ImgName = DateTime.Now.ToString("ddMMyyyyhhmmssfff");
                     string Ext = Path.GetExtension(Model.Icon.FileName);
@@ -295,7 +296,7 @@ namespace EcommerceProjectDotNetCore.NTier
                     Model.IconPath = "/img/" + NewName;
                 }
 
-                var returnResponse = await db.InsertUpdateDelete("Update ProductTbl Set Name=@Name,Price=Price,CategoryId=@CategoryId,SubCategoryId=@SubCategoryId,ThirdCategoryId=@ThirdCategoryId,BrandId=@BrandId,Photo=@Photo,Description=@Description,Status=@Status Where ProductId=@ProductId", new SqlParameter[] {
+                var returnResponse = await db.InsertUpdateDelete("Update ProductTbl Set Name=@Name,Price=@Price,CategoryId=@CategoryId,SubCategoryId=@SubCategoryId,ThirdCategoryId=@ThirdCategoryId,BrandId=@BrandId,Photo=@Photo,Description=@Description,Status=@Status Where ProductId=@ProductId", new SqlParameter[] {
 
                     new SqlParameter("@Name",Model.Name),
                     new SqlParameter("@Price",Model.Price),

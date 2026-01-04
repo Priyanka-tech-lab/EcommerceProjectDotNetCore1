@@ -243,8 +243,30 @@ namespace EcommerceProjectDotNetCore.NTier
                 if (Model == null)
                     return "Model is null";
 
+
+                var Data = await db.GetData("Select * from CategoryTbl Where Category=@Cate and CategoryId!=@CateId", new SqlParameter[] {
+                    new SqlParameter("@Cate",Model.Category),
+                    new SqlParameter("@CateId",CateId)
+                });
+
+                if (Data.ContainsKey("Data"))
+                {
+                    DataTable dt = Data["Data"] as DataTable;
+                    if (dt != null)
+                    {
+                        if (dt.Rows.Count > 0)
+                        {
+                            return "This Category Id is Allready Exist.";
+                        }
+                    }
+                }
+                else if (Data.ContainsKey("Error"))
+                {
+                    return Data["Error"].ToString();
+                }
+
                 // Upload new image only if selected
-                if (Model.Icon != null)
+                if (Model.Icon != null && Model.Icon.Length > 0)
                 {
                     string ImgName = DateTime.Now.ToString("ddMMyyyyhhmmssfff");
                     string Ext = Path.GetExtension(Model.Icon.FileName);

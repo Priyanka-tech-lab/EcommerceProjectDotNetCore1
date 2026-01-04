@@ -31,7 +31,7 @@ namespace EcommerceProjectDotNetCore.Model
 
 
         // Start :- ________________________________________________Icon
-        [Required(ErrorMessage = "Please Upload Image/Icon")]
+       // [Required(ErrorMessage = "Please Upload Image/Icon")]
         public IFormFile? Icon { get; set; }
         // End :- _________________________________________________Icon
 

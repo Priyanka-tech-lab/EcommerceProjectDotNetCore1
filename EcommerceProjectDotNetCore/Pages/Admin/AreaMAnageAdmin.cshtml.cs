@@ -47,5 +47,22 @@ namespace EcommerceProjectDotNetCore.Pages.Admin
         {
             await FillGrid();
         }
+
+        public async Task<IActionResult> OnPostDelete(int DeleteId)
+        {
+            var ResponseData = await db.DeleteArea(DeleteId);
+            {
+                if (!string.IsNullOrEmpty(ResponseData))
+                {
+                    Message = ResponseData;
+                }
+                await FillGrid();
+
+                return Page();
+
+            }
+
+
+        }
     }
 }
